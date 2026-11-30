@@ -86,6 +86,15 @@
 		opacity: 0.5;
 	}
 
+	/* A small phone has no room for both next to the logo: there the switch is just
+	   the other language, the one you would tap. */
+	@media (max-width: 479.98px) {
+		.lang__link--active,
+		.lang__sep {
+			display: none;
+		}
+	}
+
 	.lang--inverted,
 	.lang--inverted .lang__link--active,
 	.lang--inverted .lang__link:hover {
