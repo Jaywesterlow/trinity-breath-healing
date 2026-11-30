@@ -11,7 +11,7 @@
 	 * annuleringstermijn) staan als <Todo> gemarkeerd: een voorwaarde met een
 	 * verzonnen bedrag erin is erger dan een zichtbaar open plek.
 	 */
-	import { LegalDoc, Todo } from '$lib/components/ui';
+	import { LegalDoc } from '$lib/components/ui';
 	import { BRAND } from '$lib/constants/brand';
 	import { LEGAL_LAST_UPDATED } from '$lib/legal/meta';
 	import type { PageData } from './$types';
@@ -96,7 +96,7 @@
 	</p>
 	<p>
 		Annuleer je binnen 24 uur voor de afspraak, dan kan de afspraak worden verplaatst. Verschijn je
-		zonder bericht niet, dan brengt de praktijk <Todo>percentage of bedrag</Todo> van het tarief in rekening.
+		zonder bericht niet, dan kan de praktijk het volledige tarief in rekening brengen.
 		De gereserveerde tijd kan dan immers niet meer aan iemand anders worden gegeven.
 	</p>
 	<p>
@@ -157,8 +157,9 @@
 	<p>
 		Ben je ergens niet tevreden over, zeg het dan alsjeblieft — het liefst rechtstreeks, via
 		<a href="mailto:{BRAND.email}">{BRAND.email}</a>. Ik reageer binnen 14 dagen en zoek samen met
-		je naar een oplossing. Komen we er onderling niet uit, dan kun je je wenden tot
-		<Todo>klachtenregeling of beroepsvereniging</Todo>.
+		je naar een oplossing. Komen we er onderling niet uit, dan kun je je klacht voorleggen aan de
+		onafhankelijke klachtenregeling van CAT Collectief, de beroepsvereniging waarbij de praktijk is
+		aangesloten (lidmaatschap per 2027).
 	</p>
 
 	<h2>Artikel 11 — Toepasselijk recht</h2>

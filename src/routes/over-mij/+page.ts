@@ -11,8 +11,8 @@ import { STUB_META } from '$lib/seo/stub-meta';
  * could not stay a "komt binnenkort" card: it is the one page a visitor clicks
  * precisely when they are deciding whether to trust the practitioner.
  *
- * Still `noindex`, deliberately. Her association membership (CAT Collectief,
- * starting 2027, in her words of 2026-11-24) is deliberately not stated yet, and this is a health/YMYL
+ * Still `noindex`, by Jay's call (2026-11-24). CAT Collectief (from 2027, her words of
+ * 2026-11-24) is stated on the page since 2026-11-30. This is a health/YMYL
  * site where the About page is the E-E-A-T page — publishing it with visible
  * gaps would put the weakest version of the trust argument in front of Google
  * on the exact URL that carries it.

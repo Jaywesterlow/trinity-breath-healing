@@ -12,7 +12,7 @@
 	 * Everything the practitioner still has to supply is marked with <Todo>, in
 	 * red, rather than guessed at.
 	 */
-	import { LegalDoc, Todo } from '$lib/components/ui';
+	import { LegalDoc } from '$lib/components/ui';
 	import { BRAND } from '$lib/constants/brand';
 	import { LEGAL_LAST_UPDATED } from '$lib/legal/meta';
 	import type { PageData } from './$types';
@@ -165,7 +165,7 @@
 					<td data-label="Verwerker">TransIP</td>
 					<td data-label="Waarvoor">De mailbox waarin je bericht binnenkomt</td>
 					<td data-label="Waar staan de gegevens">Nederland</td>
-					<td data-label="Toegang van buiten de EU"><Todo>ja of nee</Todo></td>
+					<td data-label="Toegang van buiten de EU">Nee</td>
 				</tr>
 			</tbody>
 		</table>
@@ -208,10 +208,8 @@
 
 		<dt>Behandelaantekeningen en gezondheidsgegevens</dt>
 		<dd>
-			<Todo>bewaartermijn vaststellen</Todo> — hoe lang dit moet zijn, hangt af van de beroepsvereniging
-			waarbij de praktijk is aangesloten; sommige verenigingen schrijven een termijn van 20 jaar voor.
-			Zolang die keuze niet vaststaat, worden deze gegevens niet langer bewaard dan noodzakelijk voor
-			een lopend behandeltraject.
+			20 jaar na de laatste behandeling. Dat is de bewaartermijn die de Wet op de geneeskundige
+			behandelingsovereenkomst (WGBO) aanhoudt.
 		</dd>
 
 		<dt>Facturen en administratie</dt>

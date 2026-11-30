@@ -100,6 +100,11 @@
 
 		<CredentialBadge />
 
+		<p class="about-page__body" use:reveal>
+			Ik ben aangesloten bij beroepsvereniging CAT Collectief (lidmaatschap per 2027). Daarmee val
+			ik onder hun onafhankelijke klachtenregeling.
+		</p>
+
 		{#if PLANNED_TRAININGS.length > 0}
 			<!-- Separated on purpose. Something she has planned is not something she
 			     has completed, and on a health page that difference is the whole
