@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	import ButtonLink from '$lib/components/ui/interactions/ButtonLink.svelte';
 	import { reveal } from '$lib/actions/reveal';
 
@@ -128,16 +129,14 @@
 		     `entrance: false` on both: the arrival is the pure-CSS cascade below. -->
 		<div class="hero__content">
 			<h1 class="hero__heading" use:reveal={{ entrance: false }}>
-				Stress, emoties en ingrijpende ervaringen kunnen je uit balans brengen.
+				{t('Stress, emoties en ingrijpende ervaringen kunnen je uit balans brengen.')}
 			</h1>
 			<div class="hero__text" use:reveal={{ entrance: false }}>
 				<p class="hero__body">
-					Bij Trinity Breath &amp; Healing begeleid ik je met ademwerk, lichaamsgerichte en
-					energetische behandelingen om spanning los te laten, patronen te herkennen en weer dichter
-					bij jezelf te komen.
+					{t('Bij Trinity Breath & Healing begeleid ik je met ademwerk, lichaamsgerichte en energetische behandelingen om spanning los te laten, patronen te herkennen en weer dichter bij jezelf te komen.')}
 				</p>
 				<div class="hero__cta">
-					<ButtonLink href="/contact" label="Maak een afspraak" />
+					<ButtonLink href={lhref('/contact')} label={t('Maak een afspraak')} />
 				</div>
 			</div>
 		</div>

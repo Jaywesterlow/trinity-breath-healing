@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * One layout for all eight /diensten/* pages.
 	 *
@@ -22,16 +23,18 @@
 	import CredentialBadge from '$lib/components/ui/CredentialBadge.svelte';
 	import ClearingAscensie from './ClearingAscensie.svelte';
 	import { PageShell, PageHead, PageSection, CtaBand, ServiceCard } from '$lib/components/page';
-	import { SERVICE_ART } from '$lib/constants/service-art';
-	import { BRAND } from '$lib/constants/brand';
+	import { SERVICE_ART as SERVICE_ART_NL } from '$lib/constants/service-art';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { contraGroupFor } from '$lib/content/contra-indicaties';
 	import { reveal } from '$lib/actions/reveal';
 	import { paintGreen } from '$lib/paint';
+	const BRAND = tx(BRAND_NL);
+	const SERVICE_ART = tx(SERVICE_ART_NL);
 
 	let { slug, crumbs }: { slug: string; crumbs: { name: string; path: string }[] } = $props();
 
 	const service = $derived(BRAND.services.find((s) => s.slug === slug)!);
-	const contra = $derived(contraGroupFor(slug));
+	const contra = $derived(tx(contraGroupFor(slug)));
 
 	/** The other six, for the row at the bottom. Order is BRAND's, not shuffled. */
 	const others = $derived(BRAND.services.filter((s) => s.slug !== slug));
@@ -56,7 +59,7 @@
 	<!-- The one eyebrow left on a subpage. Everywhere else it repeated the word
 	     directly above it in the breadcrumb; here the crumb says the treatment's
 	     name and this says what kind of page it is, so it carries something. -->
-	<PageHead eyebrow="Behandeling" lead={service.teaser}>
+	<PageHead eyebrow={t('Behandeling')} lead={service.teaser}>
 		{service.name}
 		{#snippet visual()}
 			{#if art}
@@ -76,7 +79,7 @@
 	</PageHead>
 
 	<!-- A question as heading, the way people ask it and AI answers quote it. -->
-	<PageSection id="wat" eyebrow="In het kort" title={`Wat is ${service.name}?`}>
+	<PageSection id="wat" eyebrow={t('In het kort')} title={t('Wat is {name}?', { name: service.name })}>
 		{#each paragraphs as para, i (i)}
 			<p class="service__body" use:reveal>{para}</p>
 		{/each}
@@ -90,7 +93,7 @@
 		<ClearingAscensie />
 	{:else}
 		<!-- Her heading (5-11), in the words of her "Kan ondersteuning bieden bij". -->
-		<PageSection id="helpt" eyebrow="Voor wie" title="Waarbij het kan ondersteunen">
+		<PageSection id="helpt" eyebrow={t('Voor wie')} title={t('Waarbij het kan ondersteunen')}>
 			{#if helpsIntro}
 				<p class="service__body service__lead-in" use:reveal>{helpsIntro}</p>
 			{/if}
@@ -115,45 +118,51 @@
 	{/if}
 
 	{#if benefits}
-		<PageSection id="opbrengst" eyebrow="Wat het je geeft" title="Wat brengt het jou?">
+		<PageSection id="opbrengst" eyebrow={t('Wat het je geeft')} title={t('Wat brengt het jou?')}>
 			{#each benefits as para, i (i)}
 				<p class="service__body" use:reveal>{para}</p>
 			{/each}
 		</PageSection>
 	{/if}
 
-	<PageSection id="sessie" eyebrow="De sessie" title="Hoe een sessie verloopt">
+	<PageSection id="sessie" eyebrow={t('De sessie')} title={t('Hoe een sessie verloopt')}>
 		{#if session}
 			{#each session as para, i (i)}
 				<p class="service__body" use:reveal>{para}</p>
 			{/each}
 			<p class="service__body" use:reveal>
-				De prijs vind je op de <a class="link-underline" href="/tarieven">tarievenpagina</a>.
+				{t('De prijs vind je op de')} <a class="link-underline" href={lhref('/tarieven')}>{t('tarievenpagina')}</a>.
 			</p>
 		{:else}
 			<p class="service__body" use:reveal>
-				We beginnen met een gesprek over waar je op dit moment tegenaan loopt. Daarna werk ik met
-				{service.name}, afgestemd op wat jij nodig hebt. Je hoeft niets te presteren en niets te
-				vertellen wat je niet wilt vertellen. Na afloop is er tijd om te landen en na te praten. Een
-				sessie duurt {service.duration} en kan {service.remote
-					? 'in de praktijkruimte, bij jou thuis of op afstand'
-					: 'in de praktijkruimte of bij jou thuis'}. De prijs vind je op de
-				<a class="link-underline" href="/tarieven">tarievenpagina</a>.
+				{t(
+					'We beginnen met een gesprek over waar je op dit moment tegenaan loopt. Daarna werk ik met {name}, afgestemd op wat jij nodig hebt. Je hoeft niets te presteren en niets te vertellen wat je niet wilt vertellen. Na afloop is er tijd om te landen en na te praten. Een sessie duurt {duration} en kan {where}. De prijs vind je op de',
+					{
+						name: service.name,
+						duration: service.duration,
+						where: t(
+							service.remote
+								? 'in de praktijkruimte, bij jou thuis of op afstand'
+								: 'in de praktijkruimte of bij jou thuis'
+						)
+					}
+				)}
+				<a class="link-underline" href={lhref('/tarieven')}>{t('tarievenpagina')}</a>.
 			</p>
 		{/if}
 	</PageSection>
 
 	{#if contra || healthCheck}
-		<PageSection id="veiligheid" eyebrow="Goed om te weten" title="Gezondheid en veiligheid">
+		<PageSection id="veiligheid" eyebrow={t('Goed om te weten')} title={t('Gezondheid en veiligheid')}>
 			{#if healthCheck}
-				<h3 class="service__h3">Gezondheidsverklaring</h3>
+				<h3 class="service__h3">{t('Gezondheidsverklaring')}</h3>
 				{#each healthCheck as para, i (i)}
 					<p class="service__body">{para}</p>
 				{/each}
 			{/if}
 			{#if contra}
 				{#if healthCheck}
-					<h3 class="service__h3">Contra-indicaties</h3>
+					<h3 class="service__h3">{t('Contra-indicaties')}</h3>
 				{/if}
 				<p class="service__body">{contra.intro}</p>
 			{/if}
@@ -176,8 +185,8 @@
 				<p class="service__body">{contra.outro}</p>
 			{/if}
 			<p class="service__body">
-				Stop nooit zelf met voorgeschreven medicatie. Meer hierover staat op de
-				<a class="link-underline" href="/disclaimer">disclaimerpagina</a>.
+				{t('Stop nooit zelf met voorgeschreven medicatie. Meer hierover staat op de')}
+				<a class="link-underline" href={lhref('/disclaimer')}>{t('disclaimerpagina')}</a>.
 			</p>
 		</PageSection>
 	{/if}
@@ -185,19 +194,19 @@
 	<!-- Her Kennismaken text for every service page, the same everywhere (8-11). -->
 	<CtaBand
 		id="afspraak"
-		title="Een afspraak maken"
-		lead="Twijfel je welke behandeling het beste bij jou past? Tijdens een eerste gesprek kijken we samen naar jouw wensen en behoeften en welke behandeling daarbij aansluit."
-		label="Plan een kennismaking"
-		href="/contact"
+		title={t('Een afspraak maken')}
+		lead={t('Twijfel je welke behandeling het beste bij jou past? Tijdens een eerste gesprek kijken we samen naar jouw wensen en behoeften en welke behandeling daarbij aansluit.')}
+		label={t('Plan een kennismaking')}
+		href={lhref('/contact')}
 		note={BRAND.disclaimer}
 	/>
 
-	<PageSection id="andere" eyebrow="Meer" title="Andere behandelingen" wide>
+	<PageSection id="andere" eyebrow={t('Meer')} title={t('Andere behandelingen')} wide>
 		<ul class="service__others">
 			{#each others as other (other.slug)}
 				<li use:reveal>
 					<ServiceCard
-						href="/diensten/{other.slug}"
+						href={lhref(`/diensten/${other.slug}`)}
 						name={other.name}
 						teaser={other.teaser}
 						paint={paintGreen(BRAND.services.findIndex((s) => s.slug === other.slug))}

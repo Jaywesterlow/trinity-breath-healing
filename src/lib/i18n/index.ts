@@ -29,11 +29,17 @@ export const OG_LOCALE: Record<Locale, string> = { nl: 'nl_NL', en: 'en_GB' };
 
 type Dict = Record<string, string>;
 const dicts: Partial<Record<Locale, Dict>> = { nl: nl as Dict };
+/** Values already in the target language, so translating twice is harmless
+    (a leaf component may translate a label its parent already translated). */
+const done: Partial<Record<Locale, Set<string>>> = {};
 
 const STRICT = import.meta.env.VITE_I18N_STRICT === '1';
 
 export async function loadLocale(locale: Locale): Promise<void> {
-	if (locale === 'en' && !dicts.en) dicts.en = (await import('./en.json')).default as Dict;
+	if (locale === 'en' && !dicts.en) {
+		dicts.en = (await import('./en.json')).default as Dict;
+		done.en = new Set(Object.values(dicts.en));
+	}
 }
 
 export type Vars = Record<string, string | number>;
@@ -43,10 +49,17 @@ function interpolate(s: string, vars?: Vars): string {
 	return s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 
+/** Translate only when the dictionary has the string (single lowercase words may be ids). */
+export function translateIfKnown(locale: Locale, key: string): string {
+	if (locale === 'nl') return key;
+	return dicts[locale]?.[key] ?? key;
+}
+
 /** Translate a Dutch source string into `locale`. */
 export function translate(locale: Locale, key: string, vars?: Vars): string {
 	const dict = dicts[locale];
 	let s = dict?.[key];
+	if (s === undefined && done[locale]?.has(key)) s = key;
 	if (s === undefined) {
 		s = locale !== 'nl' && STRICT ? `⟦${key}⟧` : key;
 	}
@@ -75,6 +88,7 @@ export function stripLocale(pathname: string): string {
 /** `/werkwijze` -> `/en/werkwijze` for English. Hashes and queries are kept. */
 export function localePath(path: string, locale: Locale): string {
 	if (locale === 'nl' || !path.startsWith('/') || path.startsWith('//')) return path;
+	if (localeOfPath(path.split(/[?#]/)[0]!) === 'en') return path; // already English
 	if (path === '/' || path.startsWith('/#') || path.startsWith('/?')) return '/en' + path.slice(1);
 	return '/en' + path;
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	/**
 	 * A subpage's opening: eyebrow, <h1>, lead, stacked and centred. A heading and the text
 	 * it introduces always sit one above the other, never side by side: split
@@ -34,12 +35,12 @@
 	<div class="phead__text">
 		<div class="phead__title" use:reveal>
 			{#if eyebrow}
-				<p class="phead__eyebrow">{eyebrow}</p>
+				<p class="phead__eyebrow">{t(eyebrow)}</p>
 			{/if}
 			<h1 class="phead__h1">{@render children()}</h1>
 		</div>
 		{#if lead}
-			<p class="phead__lead" use:reveal>{lead}</p>
+			<p class="phead__lead" use:reveal>{t(lead)}</p>
 		{/if}
 	</div>
 </header>

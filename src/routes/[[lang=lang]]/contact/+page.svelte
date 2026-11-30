@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	/**
 	 * /contact — the same three-step planner as the landing page, under a page
 	 * head, and the FAQ under that. The FAQ used to be its own page; it is the
@@ -18,9 +19,9 @@
 
 <PageShell>
 	<PageHead
-		lead="Plan een kennismaking van dertig minuten, stuur een bericht, of app gerust. Je hoeft nog niet te weten wat je nodig hebt."
+		lead={t('Plan een kennismaking van dertig minuten, stuur een bericht, of app gerust. Je hoeft nog niet te weten wat je nodig hebt.')}
 	>
-		Contact
+		{t('Contact')}
 	</PageHead>
 </PageShell>
 

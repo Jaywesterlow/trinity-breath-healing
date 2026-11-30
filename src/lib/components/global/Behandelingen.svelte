@@ -1,13 +1,16 @@
 <script lang="ts">
+	import { t as tr, tx } from '$lib/i18n/t';
 	import { onMount, onDestroy, tick } from 'svelte';
 	import { reveal } from '$lib/actions/reveal';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import TreatmentCard from '$lib/components/ui/TreatmentCard.svelte';
 	import ServiceModal from '$lib/components/ui/ServiceModal.svelte';
-	import { SERVICE_ART } from '$lib/constants/service-art';
+	import { SERVICE_ART as SERVICE_ART_NL } from '$lib/constants/service-art';
 	import { paintGreen } from '$lib/paint';
 	import BehandelingenNote from './BehandelingenNote.svelte';
 	import { SvelteSet } from 'svelte/reactivity';
+	const BRAND = tx(BRAND_NL);
+	const SERVICE_ART = tx(SERVICE_ART_NL);
 
 	// All services have art since 2026-09-27 (the last four drawn to match the first
 	// three, approved by the owner; the eighth generated and traced 2026-11-01). A service
@@ -2136,7 +2139,7 @@
 	}
 </script>
 
-<section class="treatments" aria-label="Behandelingen" bind:this={sectionEl}>
+<section class="treatments" aria-label={tr('Behandelingen')} bind:this={sectionEl}>
 	<!-- The header is the section's one reveal. The fan below used to fade as a unit, with
 	     a measured --reveal-inset-* correction for a box far taller than what it draws; at
 	     608px on desktop it was still the tallest fading thing on the page, lit for a whole
@@ -2144,9 +2147,9 @@
 	     the viewport carries a reveal, so the fan and its controls simply are there — the
 	     cards have their own hover motion, and the modal animates their faces. -->
 	<header class="treatments__header" use:reveal>
-		<p class="treatments__eyebrow">Diensten</p>
+		<p class="treatments__eyebrow">{tr('Diensten')}</p>
 		<h2 class="treatments__heading">
-			Elke behandeling is uniek, met een centraal doel: jouw herstel.
+			{tr('Elke behandeling is uniek, met een centraal doel: jouw herstel.')}
 		</h2>
 	</header>
 
@@ -2160,8 +2163,8 @@
 			class:treatments__fan--grabbable={cursorInBand}
 			class:treatments__fan--dragging={dragging}
 			role="group"
-			aria-roledescription="carrousel"
-			aria-label="Behandelingen"
+			aria-roledescription={tr('carrousel')}
+			aria-label={tr('Behandelingen')}
 			bind:this={fanEl}
 			onpointerdown={onPointerDown}
 			onpointermove={onFanHoverMove}
@@ -2197,9 +2200,9 @@
 			<button
 				type="button"
 				class="treatments__nav treatments__nav--prev arrow-swap roll-host"
-				data-tooltip="Vorige"
+				data-tooltip={tr('Vorige')}
 				onclick={prev}
-				aria-label="Vorige"
+				aria-label={tr('Vorige')}
 			>
 				<span class="arrow-swap__glyph arrow-swap__glyph--out">
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -2248,9 +2251,9 @@
 			<button
 				type="button"
 				class="treatments__nav treatments__nav--next arrow-swap roll-host"
-				data-tooltip="Volgende"
+				data-tooltip={tr('Volgende')}
 				onclick={next}
-				aria-label="Volgende"
+				aria-label={tr('Volgende')}
 			>
 				<span class="arrow-swap__glyph arrow-swap__glyph--out">
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

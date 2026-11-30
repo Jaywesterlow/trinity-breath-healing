@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	import type { Picture } from 'vite-imagetools';
 	import { reveal } from '$lib/actions/reveal';
 
@@ -37,8 +38,8 @@
 	<!-- `exit: false` because the way out belongs to the row, not to these lines: Werkwijze
 	     fades whole cards (the staircase on desktop). Nothing in this file writes `opacity`
 	     on the card itself; the <li> around it is the one element that fades. -->
-	<h3 class="wcard__title" use:reveal={{ exit: false }}>{title}</h3>
-	<p class="wcard__body" use:reveal={{ exit: false }}>{body}</p>
+	<h3 class="wcard__title" use:reveal={{ exit: false }}>{t(title)}</h3>
+	<p class="wcard__body" use:reveal={{ exit: false }}>{t(body)}</p>
 </article>
 
 <style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	interface Props {
 		label: string;
 		href: string;
@@ -27,7 +28,7 @@
 </script>
 
 <a
-	{href}
+	href={lhref(href)}
 	data-tooltip={tooltip}
 	data-tooltip-icon={tooltipIcon}
 	class="text-link link-underline roll-host"
@@ -36,7 +37,7 @@
 	class:text-link--muted={tone === 'muted'}
 	class:text-link--gold-soft={tone === 'gold-soft'}
 >
-	<span class="text-link__label">{label}</span>
+	<span class="text-link__label">{t(label)}</span>
 	{#if showArrow}
 		<!-- Two arrows, one leaving. This one points down-right, so it exits that
 		     way and its replacement arrives from the top-left — the opposite

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * /reviews — three clients in their own words (sent by Marvin on their behalf,
 	 * 17 Nov 2026, confirmed by Brigitte). First names only, text verbatim, two in
@@ -10,9 +11,10 @@
 	 */
 	import { Breadcrumbs } from '$lib/components/ui';
 	import { PageShell, PageHead, PageSection, CtaBand } from '$lib/components/page';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { REVIEWS } from '$lib/content/reviews';
 	import type { PageData } from './$types';
+	const BRAND = tx(BRAND_NL);
 
 	let { data }: { data: PageData } = $props();
 
@@ -22,7 +24,7 @@
 <Breadcrumbs items={data.crumbs} />
 
 <PageShell>
-	<PageHead eyebrow="Reviews" lead={data.lead}>Ervaringen van cliënten</PageHead>
+	<PageHead eyebrow={t('Reviews')} lead={data.lead}>{t('Ervaringen van cliënten')}</PageHead>
 
 	{#each REVIEWS as review (review.id)}
 		<div class="review" lang={review.lang}>
@@ -36,8 +38,8 @@
 				{#if review.blocks.length > OPEN_BLOCKS}
 					<details class="review__more">
 						<summary class="review__toggle" lang="nl">
-							<span class="review__toggle-closed">Lees verder</span>
-							<span class="review__toggle-open">Minder tonen</span>
+							<span class="review__toggle-closed">{t('Lees verder')}</span>
+							<span class="review__toggle-open">{t('Minder tonen')}</span>
 						</summary>
 						{#each review.blocks.slice(OPEN_BLOCKS) as block, i (i)}
 							{#if block.kind === 'heading'}
@@ -55,10 +57,10 @@
 
 	<CtaBand
 		id="kennismaken"
-		title="Vrijblijvende kennismaking"
-		lead="Een kennismakingsgesprek van 30 minuten is kosteloos en vrijblijvend. Tijdens dit gesprek bespreken we jouw wensen en kijken we samen welke behandeling bij jou past."
-		label="Plan een kennismaking"
-		href="/contact"
+		title={t('Vrijblijvende kennismaking')}
+		lead={t('Een kennismakingsgesprek van 30 minuten is kosteloos en vrijblijvend. Tijdens dit gesprek bespreken we jouw wensen en kijken we samen welke behandeling bij jou past.')}
+		label={t('Plan een kennismaking')}
+		href={lhref('/contact')}
 		note={BRAND.disclaimer}
 	/>
 </PageShell>

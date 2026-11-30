@@ -26,7 +26,8 @@
 		"test:html-audit": "npm run audit:html",
 		"test:routes": "npm run test:integration",
 		"test:schema": "npx structured-data-testing-tool",
-		"audit:a11y": "node scripts/audit-a11y.mjs"
+		"audit:a11y": "node scripts/audit-a11y.mjs",
+		"audit:i18n": "node scripts/audit-i18n.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

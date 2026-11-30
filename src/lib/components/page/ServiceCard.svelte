@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * One service as a card in a grid: name, teaser, and the
 	 * arrow circle from the treatment card in the corner. The whole card is
@@ -22,9 +23,9 @@
 	let { href, name, teaser, paint = paintGreen(0) }: Props = $props();
 </script>
 
-<a class="scard roll-host" {href} style:--paint={paint}>
-	<span class="scard__name">{name}</span>
-	<span class="scard__teaser">{teaser}</span>
+<a class="scard roll-host" href={lhref(href)} style:--paint={paint}>
+	<span class="scard__name">{t(name)}</span>
+	<span class="scard__teaser">{t(teaser)}</span>
 	<span class="scard__arrow arrow-swap" aria-hidden="true">
 		<span class="arrow-swap__glyph arrow-swap__glyph--out">
 			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

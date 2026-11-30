@@ -5,8 +5,8 @@
  * Reads the prerendered HTML of a build made with VITE_I18N_STRICT=1, where a
  * string with no English entry renders as ⟦dutch text⟧. Three checks per /en page:
  *   1. no ⟦…⟧ markers (untranslated keys, also in attributes and JSON-LD);
- *   2. no text node that reads as Dutch outside an element marked lang="nl"
- *      (copy that was never wrapped in t());
+ *   2. no text node or label (aria-label, alt, title, placeholder, tooltip) that
+ *      reads as Dutch outside an element with its own lang (copy never wrapped in t());
  *   3. no internal page link without the /en prefix.
  * `--dump file.json` writes the missing keys, for translating.
  */
@@ -25,12 +25,12 @@ const walk = (d) =>
 	});
 
 const DUTCH = new Set(
-	'de het een je jouw jij van ik mijn met voor niet wat zijn wordt kun kunt bij naar ook dat deze die er we wij jullie onze ons hoe waar wanneer waarom geen maar dan nog al heb hebt heeft om tot uit over sessie behandeling behandelingen afspraak'.split(
+	'de het een je jouw jij van ik mijn met voor niet wat zijn wordt kun kunt bij naar ook dat deze er wij jullie onze ons hoe waar wanneer waarom geen maar dan nog heb hebt heeft om tot uit sessie behandeling behandelingen afspraak'.split(
 		' '
 	)
 );
 // Names and brand words that are the same in both languages.
-const ALLOW = /^(Trinity|TRINITY|Brigitte|Grohe|NL|EN|KvK|BTW|btw|Breath|Healing)$/;
+const ALLOW = /^(Trinity|TRINITY|Brigitte|Grohe|NL|EN|KvK|BTW|btw|Breath|Healing|Het Coach Lokaal)$/;
 
 const missing = new Set();
 const problems = [];
@@ -39,7 +39,11 @@ for (const file of files) {
 	const rel = '/' + relative(ROOT, file).replace(/\.html$/, '').replace(/(^|\/)index$/, '');
 	const html = readFileSync(file, 'utf8');
 	const en = rel === '/en' || rel.startsWith('/en/');
-	const markers = [...html.matchAll(/⟦([\s\S]*?)⟧/g)].map((m) => m[1]);
+	// Innermost first: a translated template can contain a marked value (⟦Wat is ⟦X⟧?⟧).
+	const markers = [];
+	let rest = html;
+	for (let guard = 0; guard < 20 && rest.includes('⟦'); guard++)
+		rest = rest.replace(/⟦([^⟦⟧]*)⟧/g, (_m, k) => (markers.push(k), k));
 	if (!en) {
 		if (markers.length) problems.push(`${rel}: ${markers.length} ⟦⟧ markers on a Dutch page`);
 		continue;
@@ -53,7 +57,7 @@ for (const file of files) {
 	const visit = (node, lang) => {
 		if (node.nodeType === 3) {
 			const text = node.rawText.replace(/\s+/g, ' ').trim();
-			if (!text || lang.startsWith('nl') || text.includes('⟦')) return;
+			if (!text || lang !== 'en' || text.includes('⟦')) return; // an explicit lang (a quoted review) is its own language
 			const words = text.toLowerCase().match(/[a-zà-ÿ]+/g) ?? [];
 			const hits = words.filter((w) => DUTCH.has(w)).length;
 			if (hits >= 2 || (words.length <= 3 && hits >= 1 && !ALLOW.test(text))) leaks.push(text.slice(0, 90));
@@ -61,11 +65,18 @@ for (const file of files) {
 		}
 		if (node.nodeType !== 1) return;
 		const tag = node.rawTagName?.toLowerCase();
+		if (lang === 'en' && !node.getAttribute?.('lang'))
+			for (const a of ['aria-label', 'alt', 'title', 'placeholder', 'data-tooltip']) {
+				const v = node.getAttribute?.(a);
+				if (!v) continue;
+				const ws = v.toLowerCase().match(/[a-zà-ÿ]+/g) ?? [];
+				if (ws.filter((w) => DUTCH.has(w)).length >= 2) leaks.push(`[${a}] ${v.slice(0, 80)}`);
+			}
 		if (tag === 'script' || tag === 'style' || tag === 'svg' || tag === 'noscript') return;
 		const own = node.getAttribute?.('lang');
 		for (const c of node.childNodes) visit(c, own ?? lang);
 	};
-	if (body) visit(body, 'en');
+	if (body) visit(body, 'en'); // the page's own language; children with a lang attribute override it
 	if (leaks.length) problems.push(`${rel}: Dutch text\n    ${[...new Set(leaks)].join('\n    ')}`);
 
 	const badLinks = doc

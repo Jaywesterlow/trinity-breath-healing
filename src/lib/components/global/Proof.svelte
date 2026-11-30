@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, tx } from '$lib/i18n/t';
 	/**
 	 * The band straight under the hero. Until 2026-10-30 it held three figures
 	 * (8+ jaar ervaring, 65+ klachten verholpen, ∞); the owner replaced them with the
@@ -11,14 +12,15 @@
 	 */
 	import { reveal } from '$lib/actions/reveal';
 
-	const PILLARS = [
+	const PILLARS_NL = [
 		{ word: 'Geest', line: 'Bewustwording & rust' },
 		{ word: 'Lichaam', line: 'Voelen & ontspannen' },
 		{ word: 'Ziel', line: 'Verbinding & groei' }
 	] as const;
+	const PILLARS = tx(PILLARS_NL);
 </script>
 
-<section class="proof" aria-label="Geest, lichaam en ziel">
+<section class="proof" aria-label={t('Geest, lichaam en ziel')}>
 	<ul class="proof__list">
 		{#each PILLARS as pillar (pillar.word)}
 			<li class="proof__item" use:reveal>

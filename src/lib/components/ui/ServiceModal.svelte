@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * ServiceModal — near-fullscreen detail view for one Behandelingen service
 	 * (260810-mdl). Opens out of the carousel's centre card; see
@@ -136,8 +137,8 @@
 		type="button"
 		class="service-modal__close service-modal__control"
 		onclick={onClose}
-		aria-label="Sluiten"
-		data-tooltip="Sluiten"
+		aria-label={t('Sluiten')}
+		data-tooltip={t('Sluiten')}
 	>
 		<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 			<path
@@ -261,12 +262,12 @@
 								<p class="service-modal__intro">{para}</p>
 							{/each}
 							<div class="service-modal__cta">
-								<ButtonLink label="Naar de pagina" href={`/diensten/${service.slug}`} />
+								<ButtonLink label={t('Naar de pagina')} href={lhref(`/diensten/${service.slug}`)} />
 							</div>
 						</div>
 
 						<div class="service-modal__helps">
-							<h4 class="service-modal__helps-title">Kan ondersteuning bieden bij</h4>
+							<h4 class="service-modal__helps-title">{t('Kan ondersteuning bieden bij')}</h4>
 							<ul class="service-modal__helps-list">
 								{#each service.helpsWith as item (item)}
 									<li>{item}</li>

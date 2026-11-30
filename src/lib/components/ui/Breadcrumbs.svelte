@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * <Breadcrumbs items={...} /> — visible breadcrumb navigation.
 	 *
@@ -16,15 +17,15 @@
 	let { items }: { items: { name: string; path: string }[] } = $props();
 </script>
 
-<nav aria-label="Breadcrumb">
+<nav aria-label={t('Breadcrumb')}>
 	<ol>
 		{#each items as item, i (item.path)}
 			<li>
 				{#if i < items.length - 1}
-					<a href={item.path}>{item.name}</a>
+					<a href={lhref(item.path)}>{t(item.name)}</a>
 					<span aria-hidden="true"> / </span>
 				{:else}
-					<span aria-current="page">{item.name}</span>
+					<span aria-current="page">{t(item.name)}</span>
 				{/if}
 			</li>
 		{/each}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	import { onMount } from 'svelte';
 	import WerkwijzeCard from '$lib/components/ui/WerkwijzeCard.svelte';
 	import { reveal } from '$lib/actions/reveal';
@@ -245,8 +246,8 @@
 		<!-- One reveal for the header block: heading and line arrive and leave as one
 		     thought. -->
 		<header class="werkwijze__header" use:reveal bind:this={headerEl}>
-			<h2 class="werkwijze__heading">Wat kun je verwachten?</h2>
-			<p class="werkwijze__sub">Rustig, persoonlijk en op jouw tempo.</p>
+			<h2 class="werkwijze__heading">{t('Wat kun je verwachten?')}</h2>
+			<p class="werkwijze__sub">{t('Rustig, persoonlijk en op jouw tempo.')}</p>
 		</header>
 
 		<!-- The row wrapper is the staircase's measuring stick: it never moves, so its rect is
@@ -255,21 +256,21 @@
 			<ul class="werkwijze__cards" class:werkwijze__cards--faded={stairsFaded} bind:this={cardsEl}>
 				<li>
 					<WerkwijzeCard
-						title="Kennismaking & intake"
+						title={t('Kennismaking & intake')}
 						body="We beginnen met een persoonlijk gesprek. Samen kijken we naar jouw wensen en behoeften, en naar wat je op dit moment bezighoudt. Je kunt al je vragen stellen, zodat je weet wat je kunt verwachten."
 						image={card1}
 					/>
 				</li>
 				<li>
 					<WerkwijzeCard
-						title="De behandeling"
+						title={t('De behandeling')}
 						body="Iedere behandeling stem ik af op wat jij nodig hebt. Ik werk met ademwerk, lichaamsgerichte technieken en energetische ondersteuning, en waar passend met de biotensor. Zo ontstaat ruimte om spanning los te laten en dichter bij jezelf te komen."
 						image={card2}
 					/>
 				</li>
 				<li>
 					<WerkwijzeCard
-						title="Afronding & nazorg"
+						title={t('Afronding & nazorg')}
 						body="Na de behandeling nemen we alle tijd om rustig af te ronden. Je krijgt de ruimte om je ervaringen te delen en, wanneer dat nodig is, ontvang je persoonlijke adviezen voor je nazorg."
 						image={card3}
 					/>

@@ -1,13 +1,14 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	let { inverted = false, footer = false }: { inverted?: boolean; footer?: boolean } = $props();
 </script>
 
 <a
-	href="/"
+	href={lhref('/')}
 	class="logo"
 	class:logo--inverted={inverted}
 	class:logo--footer={footer}
-	aria-label="TRINITY Breath & Healing — naar home"
+	aria-label={t('TRINITY Breath & Healing — naar home')}
 >
 	<div class="logo__icon">
 		<img src="/trinity-logo.svg" alt="" aria-hidden="true" />

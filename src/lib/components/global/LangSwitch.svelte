@@ -4,7 +4,9 @@
 	 * one tap on every width without opening the menu. Each link goes to the same
 	 * page in the other language (`/werkwijze` <-> `/en/werkwijze`). Real links,
 	 * not a script: crawlers follow them, and the English pages are found through
-	 * them as much as through the sitemap.
+	 * them as much as through the sitemap. A full page load on purpose
+	 * (data-sveltekit-reload): html[lang] is set on the server, and the nav and
+	 * footer, which stay mounted between pages, are rendered fresh in the new language.
 	 */
 	import { page } from '$app/state';
 	import { localeOfPath, localePath, stripLocale, type Locale } from '$lib/i18n';
@@ -36,7 +38,7 @@
 			lang={opt.locale}
 			aria-label={opt.name}
 			aria-current={current === opt.locale ? 'true' : undefined}
-			data-sveltekit-noscroll={false}>{opt.short}</a
+			data-sveltekit-reload>{opt.short}</a
 		>
 	{/each}
 </div>

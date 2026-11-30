@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	import ButtonLink from '$lib/components/ui/interactions/ButtonLink.svelte';
 	import DriftingLeaves from '$lib/components/ui/DriftingLeaves.svelte';
 	import { reveal } from '$lib/actions/reveal';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { onMount } from 'svelte';
 
 	// Her photo since 2026-10-28, in place of the line-art portrait (about-portrait-1.svg,
@@ -26,6 +27,7 @@
 	// with reduced motion, or with the photo already on screen, it is simply there.
 	// The mask is dropped when the stroke is done.
 	import paintMask from '$lib/images/about-paint-mask.webp';
+	const BRAND = tx(BRAND_NL);
 
 	let portraitEl: HTMLDivElement | undefined = $state();
 	onMount(() => {
@@ -81,8 +83,8 @@
 	<DriftingLeaves />
 	<div class="about__inner">
 		<header class="about__header" use:reveal>
-			<p class="about__eyebrow">Over mij</p>
-			<h2 class="about__heading">Mijn reis naar bewustwording.</h2>
+			<p class="about__eyebrow">{t('Over mij')}</p>
+			<h2 class="about__heading">{t('Mijn reis naar bewustwording.')}</h2>
 		</header>
 
 		<!-- No reveal: the photo paints itself in on entry, which is an entrance of its
@@ -105,12 +107,10 @@
 			<!-- Her words, verbatim (2026-10-30). Homepage only: /over-mij keeps its own
 			     intro (ABOUT_INTRO) until her full story arrives. -->
 			<p class="about__body">
-				Mijn naam is Brigitte. Mijn persoonlijke levensreis heeft mij geleerd hoe belangrijk het is
-				om stil te staan bij jezelf, naar je gevoel te luisteren en opnieuw verbinding te maken met
-				wie je werkelijk bent.
+				{t('Mijn naam is Brigitte. Mijn persoonlijke levensreis heeft mij geleerd hoe belangrijk het is om stil te staan bij jezelf, naar je gevoel te luisteren en opnieuw verbinding te maken met wie je werkelijk bent.')}
 			</p>
 			<div class="about__more">
-				<ButtonLink label="Lees meer over mij" href="/over-mij" variant="secondary" />
+				<ButtonLink label={t('Lees meer over mij')} href={lhref('/over-mij')} variant="secondary" />
 			</div>
 		</div>
 

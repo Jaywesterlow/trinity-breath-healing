@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, tx } from '$lib/i18n/t';
 	/**
 	 * Landing-page contact form (Figma: Desktop _ Home 5).
 	 *
@@ -11,7 +12,8 @@
 	import PhonePrefix from './PhonePrefix.svelte';
 	import { contactSchema, emptyContact, toFieldErrors } from '$lib/forms/contact';
 	import type { ContactInput, FieldErrors } from '$lib/forms/contact';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
+	const BRAND = tx(BRAND_NL);
 
 	let values = $state<ContactInput>({ ...emptyContact });
 	let errors = $state<FieldErrors>({});
@@ -83,14 +85,14 @@
 	>
 		<div class="form__row">
 			<div class="field">
-				<label class="field__label" for="contact-voornaam">Voornaam</label>
+				<label class="field__label" for="contact-voornaam">{t('Voornaam')}</label>
 				<input
 					class="field__input"
 					id="contact-voornaam"
 					name="voornaam"
 					type="text"
 					autocomplete="given-name"
-					placeholder="John"
+					placeholder={t('John')}
 					bind:value={values.voornaam}
 					aria-invalid={errors.voornaam ? 'true' : undefined}
 					aria-describedby={errors.voornaam ? 'contact-voornaam-error' : undefined}
@@ -101,14 +103,14 @@
 			</div>
 
 			<div class="field">
-				<label class="field__label" for="contact-achternaam">Achternaam</label>
+				<label class="field__label" for="contact-achternaam">{t('Achternaam')}</label>
 				<input
 					class="field__input"
 					id="contact-achternaam"
 					name="achternaam"
 					type="text"
 					autocomplete="family-name"
-					placeholder="Williams"
+					placeholder={t('Williams')}
 					bind:value={values.achternaam}
 					aria-invalid={errors.achternaam ? 'true' : undefined}
 					aria-describedby={errors.achternaam ? 'contact-achternaam-error' : undefined}
@@ -120,7 +122,7 @@
 		</div>
 
 		<div class="field">
-			<label class="field__label" for="contact-email">Email</label>
+			<label class="field__label" for="contact-email">{t('Email')}</label>
 			<input
 				class="field__input"
 				id="contact-email"
@@ -128,7 +130,7 @@
 				type="email"
 				inputmode="email"
 				autocomplete="email"
-				placeholder="voorbeeld@email.com"
+				placeholder={t('voorbeeld@email.com')}
 				bind:value={values.email}
 				aria-invalid={errors.email ? 'true' : undefined}
 				aria-describedby={errors.email ? 'contact-email-error' : undefined}
@@ -139,7 +141,7 @@
 		</div>
 
 		<div class="field">
-			<label class="field__label" for="contact-telefoon">Telefoon</label>
+			<label class="field__label" for="contact-telefoon">{t('Telefoon')}</label>
 			<div class="phone" class:phone--invalid={Boolean(errors.telefoon)}>
 				<PhonePrefix bind:value={values.landcode} />
 				<span class="phone__divider" aria-hidden="true"></span>
@@ -162,13 +164,13 @@
 		</div>
 
 		<div class="field field--grow">
-			<label class="field__label" for="contact-bericht">Bericht</label>
+			<label class="field__label" for="contact-bericht">{t('Bericht')}</label>
 			<textarea
 				class="field__input field__input--area"
 				id="contact-bericht"
 				name="bericht"
 				rows="6"
-				placeholder="Schrijf jouw bericht"
+				placeholder={t('Schrijf jouw bericht')}
 				bind:value={values.bericht}
 				aria-invalid={errors.bericht ? 'true' : undefined}
 				aria-describedby={errors.bericht ? 'contact-bericht-error' : undefined}></textarea>
@@ -179,7 +181,7 @@
 
 		<!-- Honeypot: off-screen, never announced, never tabbed into. -->
 		<div class="honeypot" aria-hidden="true">
-			<label for="contact-website">Laat dit veld leeg</label>
+			<label for="contact-website">{t('Laat dit veld leeg')}</label>
 			<input
 				id="contact-website"
 				name="website"
@@ -214,7 +216,7 @@
 
 		<noscript>
 			<p class="form__noscript">
-				Versturen werkt ook zonder JavaScript. Liever direct mailen? Dat kan naar
+				{t('Versturen werkt ook zonder JavaScript. Liever direct mailen? Dat kan naar')}
 				<a href="mailto:{BRAND.email}">{BRAND.email}</a>.
 			</p>
 		</noscript>

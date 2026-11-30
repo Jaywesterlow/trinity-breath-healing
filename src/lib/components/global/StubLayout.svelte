@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * Shared layout for the routes that are reserved but have nothing to say yet:
 	 * /blog and /artikelen have no posts, /reviews has no reviews, /over-mij is
@@ -45,21 +46,20 @@
 <article class="stub">
 	<!-- Two reveals on a stub: the title block, and the notice as one. -->
 	<header class="stub__head" use:reveal>
-		<PageTitle>{heading}</PageTitle>
-		<p class="stub__lead">{lead}</p>
+		<PageTitle>{t(heading)}</PageTitle>
+		<p class="stub__lead">{t(lead)}</p>
 	</header>
 
 	<section class="stub__empty" aria-labelledby="binnenkort" use:reveal>
-		<h2 id="binnenkort" class="stub__h2">Nog niets te lezen</h2>
+		<h2 id="binnenkort" class="stub__h2">{t('Nog niets te lezen')}</h2>
 		<p class="stub__body">
-			Deze pagina bestaat al, maar staat nog leeg. Er is intussen genoeg te vinden over de
-			behandelingen en hoe een sessie verloopt.
+			{t('Deze pagina bestaat al, maar staat nog leeg. Er is intussen genoeg te vinden over de behandelingen en hoe een sessie verloopt.')}
 		</p>
 		<div class="stub__buttons">
-			<ButtonLink label="Bekijk de behandelingen" href="/behandelingen" />
+			<ButtonLink label={t('Bekijk de behandelingen')} href={lhref('/behandelingen')} />
 		</div>
 		<p class="stub__alt">
-			Of ga <a href={parent.path}>terug naar {parent.name.toLowerCase()}</a>.
+			{t('Of ga')} <a href={lhref(parent.path)}>{t('terug naar')} {t(parent.name).toLowerCase()}</a>.
 		</p>
 	</section>
 </article>
