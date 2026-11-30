@@ -96,8 +96,8 @@
 	</p>
 	<p>
 		Annuleer je binnen 24 uur voor de afspraak, dan kan de afspraak worden verplaatst. Verschijn je
-		zonder bericht niet, dan kan de praktijk het volledige tarief in rekening brengen.
-		De gereserveerde tijd kan dan immers niet meer aan iemand anders worden gegeven.
+		zonder bericht niet, dan kan de praktijk het volledige tarief in rekening brengen. De
+		gereserveerde tijd kan dan immers niet meer aan iemand anders worden gegeven.
 	</p>
 	<p>
 		Moet de praktijk zelf een afspraak afzeggen, dan wordt in overleg een nieuwe datum gepland en
