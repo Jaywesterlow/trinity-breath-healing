@@ -53,13 +53,16 @@
 	<section class="stub__empty" aria-labelledby="binnenkort" use:reveal>
 		<h2 id="binnenkort" class="stub__h2">{t('Nog niets te lezen')}</h2>
 		<p class="stub__body">
-			{t('Deze pagina bestaat al, maar staat nog leeg. Er is intussen genoeg te vinden over de behandelingen en hoe een sessie verloopt.')}
+			{t(
+				'Deze pagina bestaat al, maar staat nog leeg. Er is intussen genoeg te vinden over de behandelingen en hoe een sessie verloopt.'
+			)}
 		</p>
 		<div class="stub__buttons">
 			<ButtonLink label={t('Bekijk de behandelingen')} href={lhref('/behandelingen')} />
 		</div>
 		<p class="stub__alt">
-			{t('Of ga')} <a href={lhref(parent.path)}>{t('terug naar')} {t(parent.name).toLowerCase()}</a>.
+			{t('Of ga')}
+			<a href={lhref(parent.path)}>{t('terug naar')} {t(parent.name).toLowerCase()}</a>.
 		</p>
 	</section>
 </article>

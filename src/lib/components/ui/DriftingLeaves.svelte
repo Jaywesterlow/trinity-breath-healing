@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { t as tr } from '$lib/i18n/t';
 	import { onMount } from 'svelte';
 	import leaf1 from '$lib/images/leaves/leaf-1.webp';
 	import leaf2 from '$lib/images/leaves/leaf-2.webp';

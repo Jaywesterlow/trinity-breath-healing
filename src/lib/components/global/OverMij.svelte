@@ -107,7 +107,9 @@
 			<!-- Her words, verbatim (2026-10-30). Homepage only: /over-mij keeps its own
 			     intro (ABOUT_INTRO) until her full story arrives. -->
 			<p class="about__body">
-				{t('Mijn naam is Brigitte. Mijn persoonlijke levensreis heeft mij geleerd hoe belangrijk het is om stil te staan bij jezelf, naar je gevoel te luisteren en opnieuw verbinding te maken met wie je werkelijk bent.')}
+				{t(
+					'Mijn naam is Brigitte. Mijn persoonlijke levensreis heeft mij geleerd hoe belangrijk het is om stil te staan bij jezelf, naar je gevoel te luisteren en opnieuw verbinding te maken met wie je werkelijk bent.'
+				)}
 			</p>
 			<div class="about__more">
 				<ButtonLink label={t('Lees meer over mij')} href={lhref('/over-mij')} variant="secondary" />

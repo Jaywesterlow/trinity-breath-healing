@@ -133,7 +133,9 @@
 			</h1>
 			<div class="hero__text" use:reveal={{ entrance: false }}>
 				<p class="hero__body">
-					{t('Bij Trinity Breath & Healing begeleid ik je met ademwerk, lichaamsgerichte en energetische behandelingen om spanning los te laten, patronen te herkennen en weer dichter bij jezelf te komen.')}
+					{t(
+						'Bij Trinity Breath & Healing begeleid ik je met ademwerk, lichaamsgerichte en energetische behandelingen om spanning los te laten, patronen te herkennen en weer dichter bij jezelf te komen.'
+					)}
 				</p>
 				<div class="hero__cta">
 					<ButtonLink href={lhref('/contact')} label={t('Maak een afspraak')} />

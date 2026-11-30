@@ -16,7 +16,11 @@
 	let { meta: rawMeta }: { meta: PageMeta } = $props();
 	/* Titles and descriptions are written in Dutch in each +page.ts; English
 	   pages translate them here, the one place every page's head passes through. */
-	const meta = $derived({ ...rawMeta, title: t(rawMeta.title), description: t(rawMeta.description) });
+	const meta = $derived({
+		...rawMeta,
+		title: t(rawMeta.title),
+		description: t(rawMeta.description)
+	});
 
 	// All derived values — no $state, no $effect (Pitfall #2 compliance)
 

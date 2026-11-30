@@ -29,7 +29,9 @@
 <PageShell>
 	<PageHead
 		eyebrow={t('Diensten')}
-		lead={t('Iedere behandeling heeft een eigen werkwijze, met aandacht voor lichaam, geest en ziel. Samen kijken we welke behandeling het beste aansluit bij jouw wensen en behoeften.')}
+		lead={t(
+			'Iedere behandeling heeft een eigen werkwijze, met aandacht voor lichaam, geest en ziel. Samen kijken we welke behandeling het beste aansluit bij jouw wensen en behoeften.'
+		)}
 	>
 		{t('Alle behandelingen')}
 	</PageHead>
@@ -51,7 +53,9 @@
 	<CtaBand
 		id="hulp"
 		title={t('Weet je niet welke behandeling bij jou past?')}
-		lead={t('Dat is helemaal niet erg. Tijdens een vrijblijvend kennismakingsgesprek van ongeveer 30 minuten bespreken we samen wat er bij jou speelt en welke behandeling het beste bij jouw behoeften aansluit. Het gesprek vindt plaats via telefonisch contact of videobellen.')}
+		lead={t(
+			'Dat is helemaal niet erg. Tijdens een vrijblijvend kennismakingsgesprek van ongeveer 30 minuten bespreken we samen wat er bij jou speelt en welke behandeling het beste bij jouw behoeften aansluit. Het gesprek vindt plaats via telefonisch contact of videobellen.'
+		)}
 		label={t('Plan een kennismaking')}
 		href={lhref('/contact')}
 		note={BRAND.disclaimer}

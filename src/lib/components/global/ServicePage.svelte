@@ -79,7 +79,11 @@
 	</PageHead>
 
 	<!-- A question as heading, the way people ask it and AI answers quote it. -->
-	<PageSection id="wat" eyebrow={t('In het kort')} title={t('Wat is {name}?', { name: service.name })}>
+	<PageSection
+		id="wat"
+		eyebrow={t('In het kort')}
+		title={t('Wat is {name}?', { name: service.name })}
+	>
 		{#each paragraphs as para, i (i)}
 			<p class="service__body" use:reveal>{para}</p>
 		{/each}
@@ -131,7 +135,8 @@
 				<p class="service__body" use:reveal>{para}</p>
 			{/each}
 			<p class="service__body" use:reveal>
-				{t('De prijs vind je op de')} <a class="link-underline" href={lhref('/tarieven')}>{t('tarievenpagina')}</a>.
+				{t('De prijs vind je op de')}
+				<a class="link-underline" href={lhref('/tarieven')}>{t('tarievenpagina')}</a>.
 			</p>
 		{:else}
 			<p class="service__body" use:reveal>
@@ -153,7 +158,11 @@
 	</PageSection>
 
 	{#if contra || healthCheck}
-		<PageSection id="veiligheid" eyebrow={t('Goed om te weten')} title={t('Gezondheid en veiligheid')}>
+		<PageSection
+			id="veiligheid"
+			eyebrow={t('Goed om te weten')}
+			title={t('Gezondheid en veiligheid')}
+		>
 			{#if healthCheck}
 				<h3 class="service__h3">{t('Gezondheidsverklaring')}</h3>
 				{#each healthCheck as para, i (i)}
@@ -195,7 +204,9 @@
 	<CtaBand
 		id="afspraak"
 		title={t('Een afspraak maken')}
-		lead={t('Twijfel je welke behandeling het beste bij jou past? Tijdens een eerste gesprek kijken we samen naar jouw wensen en behoeften en welke behandeling daarbij aansluit.')}
+		lead={t(
+			'Twijfel je welke behandeling het beste bij jou past? Tijdens een eerste gesprek kijken we samen naar jouw wensen en behoeften en welke behandeling daarbij aansluit.'
+		)}
 		label={t('Plan een kennismaking')}
 		href={lhref('/contact')}
 		note={BRAND.disclaimer}

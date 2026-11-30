@@ -4,7 +4,14 @@
  * Load functions have no `page`; they call `translate(localeFromParam(params.lang), …)`.
  */
 import { page } from '$app/state';
-import { localeFromParam, localePath, translate, translateIfKnown, type Locale, type Vars } from './index';
+import {
+	localeFromParam,
+	localePath,
+	translate,
+	translateIfKnown,
+	type Locale,
+	type Vars
+} from './index';
 
 export function locale(): Locale {
 	return localeFromParam(page.params.lang);
@@ -28,7 +35,9 @@ export function lhref(path: string): string {
 export function th(key: string, vars?: Vars): string {
 	const l = locale();
 	const s = translate(l, key, vars);
-	return l === 'nl' ? s : s.replace(/href="(\/[^"]*)"/g, (_m, p: string) => `href="${localePath(p, l)}"`);
+	return l === 'nl'
+		? s
+		: s.replace(/href="(\/[^"]*)"/g, (_m, p: string) => `href="${localePath(p, l)}"`);
 }
 
 /** Keys whose values are identifiers, not copy. */
@@ -48,7 +57,11 @@ export function tx<T>(value: T): T {
 		if (typeof v === 'string') {
 			if (key && NOT_COPY.test(key)) return v;
 			if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) return translateIfKnown(l, v); // an id, or a lowercase word
-			if (!/[A-Za-zÀ-ÿ]{2,}/.test(v) || /^(\/|https?:|mailto:|tel:|#)/.test(v) || (/@/.test(v) && !/\s/.test(v)))
+			if (
+				!/[A-Za-zÀ-ÿ]{2,}/.test(v) ||
+				/^(\/|https?:|mailto:|tel:|#)/.test(v) ||
+				(/@/.test(v) && !/\s/.test(v))
+			)
 				return v;
 			return translate(l, v);
 		}

@@ -41,7 +41,9 @@
 	<div class="long">
 		<p>{t('Energetische opschoning van lichaam, energieveld en onderbewuste lagen.')}</p>
 		<p>
-			{t('Tijdens een clearing werk ik op diep energetisch niveau. We reinigen wat zich in jouw systeem heeft vastgezet — dit kunnen oude emoties zijn, onbewuste patronen, energetische verbindingen, stresslagen of overgenomen energie van anderen. Veel mensen dragen ongemerkt spanning met zich mee.')}
+			{t(
+				'Tijdens een clearing werk ik op diep energetisch niveau. We reinigen wat zich in jouw systeem heeft vastgezet — dit kunnen oude emoties zijn, onbewuste patronen, energetische verbindingen, stresslagen of overgenomen energie van anderen. Veel mensen dragen ongemerkt spanning met zich mee.'
+			)}
 		</p>
 		<p>{t('Soms voel je dit als:')}</p>
 		<ul>
@@ -50,7 +52,9 @@
 			{/each}
 		</ul>
 		<p>
-			{t('Tijdens de clearing wordt jouw energieveld als het ware opgeschoond. Oude lagen mogen loskomen, zonder dat je alles opnieuw hoeft te doorleven.')}
+			{t(
+				'Tijdens de clearing wordt jouw energieveld als het ware opgeschoond. Oude lagen mogen loskomen, zonder dat je alles opnieuw hoeft te doorleven.'
+			)}
 		</p>
 		<p>{t('Wat kan ontstaan:')}</p>
 		<ul>
@@ -60,22 +64,30 @@
 		</ul>
 		<p>{t('Dit verschilt per persoon.')}</p>
 		<p>
-			{t('Een clearing werkt diep door in de dagen erna. Het lichaam kan ontladen (bijvoorbeeld via warmte, kou, vermoeidheid, dromen of emoties). Dit is een natuurlijk integratieproces.')}
+			{t(
+				'Een clearing werkt diep door in de dagen erna. Het lichaam kan ontladen (bijvoorbeeld via warmte, kou, vermoeidheid, dromen of emoties). Dit is een natuurlijk integratieproces.'
+			)}
 		</p>
 		<p>{t('De intentie is altijd: terug naar jouw essentie.')}</p>
 	</div>
 </PageSection>
 
-<PageSection id="ascensie" eyebrow={t('Daarna')} title={t('Ascensie-activatie van de chakra\'s')}>
+<PageSection id="ascensie" eyebrow={t('Daarna')} title={t("Ascensie-activatie van de chakra's")}>
 	<div class="long">
 		<p>
-			{t('Een ascensie-activatie is een energetische behandeling waarbij de chakra\'s worden uitgenodigd om weer in balans te komen en zich verder te openen voor hun natuurlijke stroom van levensenergie.')}
+			{t(
+				"Een ascensie-activatie is een energetische behandeling waarbij de chakra's worden uitgenodigd om weer in balans te komen en zich verder te openen voor hun natuurlijke stroom van levensenergie."
+			)}
 		</p>
 		<p>
-			{t('Tijdens de sessie werk ik met hoge frequentie-energie om blokkades, oude patronen en opgeslagen spanning zachtjes los te laten. Hierdoor kan er meer ruimte ontstaan voor rust, helderheid, intuïtie en verbinding met jezelf.')}
+			{t(
+				'Tijdens de sessie werk ik met hoge frequentie-energie om blokkades, oude patronen en opgeslagen spanning zachtjes los te laten. Hierdoor kan er meer ruimte ontstaan voor rust, helderheid, intuïtie en verbinding met jezelf.'
+			)}
 		</p>
 		<p>
-			{t('Iedereen ervaart een ascensie-activatie anders. Sommigen voelen warmte, tintelingen, emoties die vrijkomen, diepe ontspanning of juist een gevoel van lichtheid en verruiming. Er is geen goed of fout; het lichaam en het energiesysteem ontvangen precies wat op dat moment passend is.')}
+			{t(
+				'Iedereen ervaart een ascensie-activatie anders. Sommigen voelen warmte, tintelingen, emoties die vrijkomen, diepe ontspanning of juist een gevoel van lichtheid en verruiming. Er is geen goed of fout; het lichaam en het energiesysteem ontvangen precies wat op dat moment passend is.'
+			)}
 		</p>
 		<p>{t('De activatie ondersteunt je om:')}</p>
 		<ul>
@@ -84,13 +96,17 @@
 			{/each}
 		</ul>
 		<p>
-			{t('Je hoeft hier niets voor te doen. Je mag ontspannen liggen en ontvangen. De energie werkt op een diep niveau door, ook na de sessie. Daarom is het fijn om na afloop voldoende water te drinken en ruimte te nemen voor rust en integratie.')}
+			{t(
+				'Je hoeft hier niets voor te doen. Je mag ontspannen liggen en ontvangen. De energie werkt op een diep niveau door, ook na de sessie. Daarom is het fijn om na afloop voldoende water te drinken en ruimte te nemen voor rust en integratie.'
+			)}
 		</p>
 	</div>
 </PageSection>
 
 <Quote
-	text={t('Ascensie betekent voor mij het verhogen van je bewustzijn en frequentie, zodat je meer vanuit liefde, vertrouwen en authenticiteit kunt leven. Je blijft met beide voeten op de grond, maar komt dichter bij je ware essentie.')}
+	text={t(
+		'Ascensie betekent voor mij het verhogen van je bewustzijn en frequentie, zodat je meer vanuit liefde, vertrouwen en authenticiteit kunt leven. Je blijft met beide voeten op de grond, maar komt dichter bij je ware essentie.'
+	)}
 	author="Brigitte"
 />
 

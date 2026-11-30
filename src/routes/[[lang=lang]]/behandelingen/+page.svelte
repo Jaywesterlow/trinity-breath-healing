@@ -33,7 +33,9 @@
 <PageShell>
 	<PageHead
 		eyebrow={t('Behandelingen')}
-		lead={t('Je hoeft niet precies te weten welke behandeling bij je past. Misschien ervaar je stress, vermoeidheid, onrust of voel je dat je uit balans bent. Kijk rustig wat je herkent. Samen kijken we wat bij jou past.')}
+		lead={t(
+			'Je hoeft niet precies te weten welke behandeling bij je past. Misschien ervaar je stress, vermoeidheid, onrust of voel je dat je uit balans bent. Kijk rustig wat je herkent. Samen kijken we wat bij jou past.'
+		)}
 	>
 		{t('Waar kom je mee?')}
 	</PageHead>
@@ -75,14 +77,19 @@
 	     "Ik stel geen diagnoses". The band below carries no note for the same reason. -->
 	<PageSection id="aanvullend" title={t('Aanvullende ondersteuning')}>
 		<p class="aanvullend" use:reveal>
-			{t('De behandelingen bij Trinity Breath & Healing zijn gericht op ontspanning, bewustwording en persoonlijk welzijn.')} {BRAND.disclaimer}
+			{t(
+				'De behandelingen bij Trinity Breath & Healing zijn gericht op ontspanning, bewustwording en persoonlijk welzijn.'
+			)}
+			{BRAND.disclaimer}
 		</p>
 	</PageSection>
 
 	<CtaBand
 		id="verder"
 		title={t('Staat jouw hulpvraag er niet bij?')}
-		lead={t('Dat is helemaal niet erg. Tijdens een kennismakingsgesprek van 30 minuten bespreken we wat je ervaart en waar je behoefte aan hebt. Samen kijken we welke behandeling bij jou past.')}
+		lead={t(
+			'Dat is helemaal niet erg. Tijdens een kennismakingsgesprek van 30 minuten bespreken we wat je ervaart en waar je behoefte aan hebt. Samen kijken we welke behandeling bij jou past.'
+		)}
 		label={t('Plan een kennismaking')}
 		href={lhref('/contact')}
 	/>

@@ -49,14 +49,16 @@ function fail(rel: string, reason: string): void {
 }
 
 function auditFile(file: string): void {
-	const rel = path.relative(ROOT_DIR, file).replace(/\\/g, '/');
+	const fileRel = path.relative(ROOT_DIR, file).replace(/\\/g, '/');
+	/* An English page (/en, /en/…) must carry the same graph as its Dutch twin. */
+	const rel = fileRel === 'en.html' ? 'index.html' : fileRel.replace(/^en\//, '');
 	const html = readFileSync(file, 'utf8');
 	const root = parseHtml(html);
 
 	// Exactly one JSON-LD script
 	const jsonLdEls = root.querySelectorAll("script[type='application/ld+json']");
 	if (jsonLdEls.length === 0) {
-		fail(rel, 'missing <script type="application/ld+json">');
+		fail(fileRel, 'missing <script type="application/ld+json">');
 		return;
 	}
 	if (jsonLdEls.length > 1) {
@@ -72,18 +74,18 @@ function auditFile(file: string): void {
 	try {
 		parsed = JSON.parse(jsonLdEls[0].text) as Record<string, unknown>;
 	} catch {
-		fail(rel, 'JSON-LD script does not parse as valid JSON');
+		fail(fileRel, 'JSON-LD script does not parse as valid JSON');
 		return;
 	}
 
 	// @context
 	if (parsed['@context'] !== 'https://schema.org') {
-		fail(rel, `@context expected "https://schema.org", got "${parsed['@context']}"`);
+		fail(fileRel, `@context expected "https://schema.org", got "${parsed['@context']}"`);
 	}
 
 	// @graph array
 	if (!Array.isArray(parsed['@graph'])) {
-		fail(rel, '@graph must be an array');
+		fail(fileRel, '@graph must be an array');
 		return;
 	}
 	const graph = parsed['@graph'] as Record<string, unknown>[];
@@ -91,7 +93,7 @@ function auditFile(file: string): void {
 	// Every node has @type
 	for (let i = 0; i < graph.length; i++) {
 		if (typeof graph[i]['@type'] !== 'string') {
-			fail(rel, `@graph[${i}] missing @type string`);
+			fail(fileRel, `@graph[${i}] missing @type string`);
 		}
 	}
 
@@ -104,7 +106,10 @@ function auditFile(file: string): void {
 	if (faqPage) {
 		const mainEntity = faqPage['mainEntity'];
 		if (!Array.isArray(mainEntity) || mainEntity.length === 0) {
-			fail(rel, 'FAQPage.mainEntity must be a non-empty array (WARNING-2 gate — Phase 1 LND-07)');
+			fail(
+				fileRel,
+				'FAQPage.mainEntity must be a non-empty array (WARNING-2 gate — Phase 1 LND-07)'
+			);
 		}
 	}
 
@@ -112,26 +117,26 @@ function auditFile(file: string): void {
 		// Landing: required singleton types
 		for (const required of LANDING_REQUIRED_TYPES) {
 			if (!types.includes(required)) {
-				fail(rel, `missing @type "${required}" in @graph`);
+				fail(fileRel, `missing @type "${required}" in @graph`);
 			}
 		}
 
 		// Landing: ≥4 Service nodes
 		const serviceCount = types.filter((t) => t === 'Service').length;
 		if (serviceCount < 4) {
-			fail(rel, `expected ≥4 Service nodes in @graph, found ${serviceCount}`);
+			fail(fileRel, `expected ≥4 Service nodes in @graph, found ${serviceCount}`);
 		}
 
 		// Landing: WebPage with dateModified (BLOCKER-3 / SEO-09)
 		const webPage = graph.find((n) => n['@type'] === 'WebPage');
 		if (!webPage) {
-			fail(rel, 'missing WebPage node in @graph');
+			fail(fileRel, 'missing WebPage node in @graph');
 		} else {
 			const dm = webPage['dateModified'] as string | undefined;
 			if (!dm) {
-				fail(rel, 'WebPage.dateModified missing (BLOCKER-3 / SEO-09)');
+				fail(fileRel, 'WebPage.dateModified missing (BLOCKER-3 / SEO-09)');
 			} else if (!/^\d{4}-\d{2}-\d{2}$/.test(dm)) {
-				fail(rel, `WebPage.dateModified "${dm}" not YYYY-MM-DD (BLOCKER-3 / SEO-09)`);
+				fail(fileRel, `WebPage.dateModified "${dm}" not YYYY-MM-DD (BLOCKER-3 / SEO-09)`);
 			} else {
 				// Cross-check: dateModified must match visible <time datetime> in same HTML
 				const timeEl = root.querySelector('time[datetime]');
@@ -146,8 +151,9 @@ function auditFile(file: string): void {
 		}
 	} else {
 		// All stubs: BreadcrumbList + WebPage required
-		if (!types.includes('BreadcrumbList')) fail(rel, 'missing @type "BreadcrumbList" in @graph');
-		if (!types.includes('WebPage')) fail(rel, 'missing @type "WebPage" in @graph');
+		if (!types.includes('BreadcrumbList'))
+			fail(fileRel, 'missing @type "BreadcrumbList" in @graph');
+		if (!types.includes('WebPage')) fail(fileRel, 'missing @type "WebPage" in @graph');
 
 		// Service stubs: assert matching Service @id
 		const relParts = rel.split('/');
@@ -161,7 +167,7 @@ function auditFile(file: string): void {
 					(n['@id'] as string).endsWith(expectedId)
 			);
 			if (!hasServiceNode) {
-				fail(rel, `missing Service @id ending with "${expectedId}"`);
+				fail(fileRel, `missing Service @id ending with "${expectedId}"`);
 			}
 		}
 	}

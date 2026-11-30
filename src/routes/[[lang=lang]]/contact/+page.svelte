@@ -19,7 +19,9 @@
 
 <PageShell>
 	<PageHead
-		lead={t('Plan een kennismaking van dertig minuten, stuur een bericht, of app gerust. Je hoeft nog niet te weten wat je nodig hebt.')}
+		lead={t(
+			'Plan een kennismaking van dertig minuten, stuur een bericht, of app gerust. Je hoeft nog niet te weten wat je nodig hebt.'
+		)}
 	>
 		{t('Contact')}
 	</PageHead>

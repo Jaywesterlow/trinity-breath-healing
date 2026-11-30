@@ -20,7 +20,9 @@ describe('sitemap.xml GET handler', () => {
 		const { GET } = await import('../../src/routes/sitemap.xml/+server');
 		const response = await GET({} as Parameters<typeof GET>[0]);
 		const body = await response.text();
-		expect(body).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+		expect(body).toContain(
+			'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+		);
 	});
 
 	/* Only routes with real content are submitted — stubs stay reserved in
@@ -35,7 +37,8 @@ describe('sitemap.xml GET handler', () => {
 		const published = ALL_ROUTES.filter(
 			(r) => r.kind !== 'stub' && r.kind !== 'service-stub'
 		).length;
-		expect(matches?.length).toBe(published);
+		/* Every published page twice: Dutch and its English twin under /en. */
+		expect(matches?.length).toBe(published * 2);
 
 		/* Derived, not a hardcoded example path: graduating a route to real
 		   content used to break this assertion because the one path it named had
@@ -57,7 +60,7 @@ describe('sitemap.xml GET handler', () => {
 		const locs = [...body.matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => m[1] ?? '');
 		const { ALL_ROUTES } = await import('../../src/lib/constants/routes');
 		expect(locs.length).toBe(
-			ALL_ROUTES.filter((r) => r.kind !== 'stub' && r.kind !== 'service-stub').length
+			ALL_ROUTES.filter((r) => r.kind !== 'stub' && r.kind !== 'service-stub').length * 2
 		);
 		for (const loc of locs) {
 			expect(loc.startsWith('https://')).toBe(true);
@@ -81,7 +84,21 @@ describe('sitemap.xml GET handler', () => {
 		const published = ALL_ROUTES.filter(
 			(r) => r.kind !== 'stub' && r.kind !== 'service-stub'
 		).length;
-		expect(priorities.filter((p) => p === '0.5').length).toBe(published - 1);
+		// The two landing pages (/ and /en) are 1.0, everything else 0.5.
+		expect(priorities.filter((p) => p === '0.5').length).toBe((published - 1) * 2);
+	});
+
+	it('pairs each page with its English twin through hreflang alternates', async () => {
+		const { GET } = await import('../../src/routes/sitemap.xml/+server');
+		const body = await (await GET({} as Parameters<typeof GET>[0])).text();
+		expect(body).toContain(`<loc>${MOCK_SITE_URL}/en/werkwijze</loc>`);
+		expect(body).toContain(
+			`<xhtml:link rel="alternate" hreflang="en" href="${MOCK_SITE_URL}/en/werkwijze"/>`
+		);
+		expect(body).toContain(
+			`<xhtml:link rel="alternate" hreflang="nl" href="${MOCK_SITE_URL}/werkwijze"/>`
+		);
+		expect(body).toContain(`<loc>${MOCK_SITE_URL}/en</loc>`);
 	});
 
 	it('module exports prerender = true', async () => {

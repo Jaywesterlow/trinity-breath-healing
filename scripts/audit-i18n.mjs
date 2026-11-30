@@ -30,13 +30,18 @@ const DUTCH = new Set(
 	)
 );
 // Names and brand words that are the same in both languages.
-const ALLOW = /^(Trinity|TRINITY|Brigitte|Grohe|NL|EN|KvK|BTW|btw|Breath|Healing|Het Coach Lokaal)$/;
+const ALLOW =
+	/^(Trinity|TRINITY|Brigitte|Grohe|NL|EN|KvK|BTW|btw|Breath|Healing|Het Coach Lokaal)$/;
 
 const missing = new Set();
 const problems = [];
 const files = walk(ROOT);
 for (const file of files) {
-	const rel = '/' + relative(ROOT, file).replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+	const rel =
+		'/' +
+		relative(ROOT, file)
+			.replace(/\.html$/, '')
+			.replace(/(^|\/)index$/, '');
 	const html = readFileSync(file, 'utf8');
 	const en = rel === '/en' || rel.startsWith('/en/');
 	// Innermost first: a translated template can contain a marked value (⟦Wat is ⟦X⟧?⟧).
@@ -48,7 +53,13 @@ for (const file of files) {
 		if (markers.length) problems.push(`${rel}: ${markers.length} ⟦⟧ markers on a Dutch page`);
 		continue;
 	}
-	for (const m of markers) missing.add(m.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'"));
+	for (const m of markers)
+		missing.add(
+			m
+				.replace(/&quot;/g, '"')
+				.replace(/&amp;/g, '&')
+				.replace(/&#39;/g, "'")
+		);
 	if (markers.length) problems.push(`${rel}: ${markers.length} untranslated strings`);
 
 	const doc = parse(html, { comment: false });
@@ -60,7 +71,8 @@ for (const file of files) {
 			if (!text || lang !== 'en' || text.includes('⟦')) return; // an explicit lang (a quoted review) is its own language
 			const words = text.toLowerCase().match(/[a-zà-ÿ]+/g) ?? [];
 			const hits = words.filter((w) => DUTCH.has(w)).length;
-			if (hits >= 2 || (words.length <= 3 && hits >= 1 && !ALLOW.test(text))) leaks.push(text.slice(0, 90));
+			if (hits >= 2 || (words.length <= 3 && hits >= 1 && !ALLOW.test(text)))
+				leaks.push(text.slice(0, 90));
 			return;
 		}
 		if (node.nodeType !== 1) return;
@@ -92,8 +104,11 @@ for (const file of files) {
 				!h.startsWith('/api')
 		);
 	// The language switch links to the Dutch twin on purpose.
-	const realBad = badLinks.filter((h) => h !== rel.replace(/^\/en/, '') && !(rel === '/en' && h === '/'));
-	if (realBad.length) problems.push(`${rel}: links without /en: ${[...new Set(realBad)].join(' ')}`);
+	const realBad = badLinks.filter(
+		(h) => h !== rel.replace(/^\/en/, '') && !(rel === '/en' && h === '/')
+	);
+	if (realBad.length)
+		problems.push(`${rel}: links without /en: ${[...new Set(realBad)].join(' ')}`);
 }
 
 if (dumpFile) writeFileSync(dumpFile, JSON.stringify([...missing].sort(), null, 1));

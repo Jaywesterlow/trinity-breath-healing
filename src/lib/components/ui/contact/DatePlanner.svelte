@@ -395,7 +395,9 @@
 
 	function labelFor(day: number): string {
 		const iso = isoFor(day);
-		return bookableDays[day] ? spokenDate(iso) : t('{date} — niet beschikbaar', { date: spokenDate(iso) });
+		return bookableDays[day]
+			? spokenDate(iso)
+			: t('{date} — niet beschikbaar', { date: spokenDate(iso) });
 	}
 
 	function shiftMonth(delta: number) {
@@ -728,7 +730,8 @@
 
 						<div class="planner__field planner__field--grow">
 							<label class="planner__label" for="booking-klachten">
-								{t('Waar loop je tegenaan?')} <span class="planner__optional">{t('(optioneel)')}</span>
+								{t('Waar loop je tegenaan?')}
+								<span class="planner__optional">{t('(optioneel)')}</span>
 							</label>
 							<textarea
 								class="planner__input planner__input--area"
@@ -780,7 +783,9 @@
 				onclickcapture={sheetClickCapture}
 			>
 				<span class="planner__grabber" aria-hidden="true"></span>
-				<span class="planner__sheet-hint" aria-hidden="true">{t('Sleep omlaag om terug te gaan')}</span>
+				<span class="planner__sheet-hint" aria-hidden="true"
+					>{t('Sleep omlaag om terug te gaan')}</span
+				>
 				<p class="planner__sheet-date">{sheetLabel}</p>
 				{#if availabilityFailed}
 					<p class="planner__empty" role="alert">
@@ -794,7 +799,9 @@
 					<div
 						class="planner__times"
 						role="group"
-						aria-label={t('Tijden op {date}', { date: selectedDate ? spokenDate(selectedDate) : '' })}
+						aria-label={t('Tijden op {date}', {
+							date: selectedDate ? spokenDate(selectedDate) : ''
+						})}
 					>
 						{#each slots as slot (slot.start)}
 							<button
@@ -812,7 +819,9 @@
 						{/each}
 					</div>
 				{:else}
-					<p class="planner__empty">{t('Op deze dag zijn geen tijden meer vrij. Kies een andere dag.')}</p>
+					<p class="planner__empty">
+						{t('Op deze dag zijn geen tijden meer vrij. Kies een andere dag.')}
+					</p>
 				{/if}
 			</div>
 		{/if}
@@ -841,7 +850,9 @@
 					class="planner__back"
 					type="button"
 					onclick={goBack}
-					aria-label={t('Terug naar {step}', { step: t(STEP_LABEL[PREVIOUS[step]!]).toLowerCase() })}
+					aria-label={t('Terug naar {step}', {
+						step: t(STEP_LABEL[PREVIOUS[step]!]).toLowerCase()
+					})}
 				>
 					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 						<path

@@ -9,7 +9,7 @@
  *   - <link rel="canonical"> absolute https://
  *   - hreflang nl + x-default
  *   - og:title, og:description, og:url, og:image, og:type
- *   - og:locale === "nl_NL"  (WARNING-3)
+ *   - og:locale === "nl_NL" ("en_GB" on the English pages under /en)  (WARNING-3)
  *   - twitter:card, twitter:title, twitter:description
  *   - ≥1 <nav>, exactly 1 <main>, ≥1 <footer>  (BLOCKER-5 / SEO-03)
  *   - <link rel="preload" as="font" type="font/woff2" crossorigin>  (defensive FND-06)
@@ -71,6 +71,10 @@ function fail(rel: string, reason: string): void {
 
 function auditFile(file: string): void {
 	const rel = path.relative(ROOT_DIR, file).replace(/\\/g, '/');
+	/* The English pages (/en, /en/…) are checked against the same rules as their
+	   Dutch twins, with an English og:locale. */
+	const isEnglish = rel === 'en.html' || rel.startsWith('en/');
+	const twin = rel === 'en.html' ? 'index.html' : isEnglish ? rel.slice(3) : rel;
 	const html = readFileSync(file, 'utf8');
 	const root = parse(html);
 
@@ -113,7 +117,9 @@ function auditFile(file: string): void {
 
 	// og:locale === nl_NL (WARNING-3)
 	const ogLocale = root.querySelector("meta[property='og:locale']")?.getAttribute('content') ?? '';
-	if (ogLocale !== 'nl_NL') fail(rel, `og:locale expected "nl_NL", got "${ogLocale}" (WARNING-3)`);
+	const wantLocale = isEnglish ? 'en_GB' : 'nl_NL';
+	if (ogLocale !== wantLocale)
+		fail(rel, `og:locale expected "${wantLocale}", got "${ogLocale}" (WARNING-3)`);
 
 	// Twitter
 	for (const name of ['twitter:card', 'twitter:title', 'twitter:description']) {
@@ -140,7 +146,7 @@ function auditFile(file: string): void {
 	}
 
 	// Landing-only: <time datetime> (BLOCKER-3 / SEO-09)
-	if (rel === 'index.html') {
+	if (twin === 'index.html') {
 		const times = root.querySelectorAll('time[datetime]');
 		if (times.length !== 1) {
 			fail(rel, `expected 1 <time datetime>, found ${times.length} (BLOCKER-3 / SEO-09)`);

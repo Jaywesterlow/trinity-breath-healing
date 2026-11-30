@@ -116,32 +116,32 @@
 
 				<!-- Mobile hamburger — 44×44 touch target -->
 				<button
-				bind:this={hamburgerEl}
-				class="hamburger"
-				aria-label={menuOpen ? t('Menu sluiten') : t('Menu openen')}
-				aria-expanded={menuOpen}
-				aria-controls="mobile-menu"
-				onclick={toggleMenu}
-			>
-				<svg
-					class="dot-grid"
-					style="transform: rotate({rotation}deg)"
-					width="21"
-					height="21"
-					viewBox="0 0 21 21"
-					aria-hidden="true"
+					bind:this={hamburgerEl}
+					class="hamburger"
+					aria-label={menuOpen ? t('Menu sluiten') : t('Menu openen')}
+					aria-expanded={menuOpen}
+					aria-controls="mobile-menu"
+					onclick={toggleMenu}
 				>
-					<circle cx="1.5" cy="1.5" r="1.5" />
-					<circle cx="10.5" cy="1.5" r="1.5" />
-					<circle cx="19.5" cy="1.5" r="1.5" />
-					<circle cx="1.5" cy="10.5" r="1.5" />
-					<circle cx="10.5" cy="10.5" r="1.5" />
-					<circle cx="19.5" cy="10.5" r="1.5" />
-					<circle cx="1.5" cy="19.5" r="1.5" />
-					<circle cx="10.5" cy="19.5" r="1.5" />
-					<circle cx="19.5" cy="19.5" r="1.5" />
-				</svg>
-			</button>
+					<svg
+						class="dot-grid"
+						style="transform: rotate({rotation}deg)"
+						width="21"
+						height="21"
+						viewBox="0 0 21 21"
+						aria-hidden="true"
+					>
+						<circle cx="1.5" cy="1.5" r="1.5" />
+						<circle cx="10.5" cy="1.5" r="1.5" />
+						<circle cx="19.5" cy="1.5" r="1.5" />
+						<circle cx="1.5" cy="10.5" r="1.5" />
+						<circle cx="10.5" cy="10.5" r="1.5" />
+						<circle cx="19.5" cy="10.5" r="1.5" />
+						<circle cx="1.5" cy="19.5" r="1.5" />
+						<circle cx="10.5" cy="19.5" r="1.5" />
+						<circle cx="19.5" cy="19.5" r="1.5" />
+					</svg>
+				</button>
 			</div>
 		</div>
 	</nav>

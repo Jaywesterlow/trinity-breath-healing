@@ -184,7 +184,9 @@
 		<div class="footer__bottom">
 			<nav class="footer__legal" aria-label={t('Juridische links')}>
 				<a class="link-underline" href={lhref('/privacyverklaring')}>{t('Privacyverklaring')}</a>
-				<a class="link-underline" href={lhref('/algemene-voorwaarden')}>{t('Algemene voorwaarden')}</a>
+				<a class="link-underline" href={lhref('/algemene-voorwaarden')}
+					>{t('Algemene voorwaarden')}</a
+				>
 			</nav>
 			<p class="footer__copyright">
 				{t('©Copyright 2026 Trinity Breath & Healing, alle rechten voorbehouden')}

@@ -89,7 +89,9 @@
 <PageShell>
 	<PageHead
 		eyebrow={t('Werkwijze')}
-		lead={t('Vanaf het eerste contact tot de begeleiding na afloop neem ik je stap voor stap mee. Zo weet je wat je kunt verwachten en is er alle ruimte om je op je gemak te voelen.')}
+		lead={t(
+			'Vanaf het eerste contact tot de begeleiding na afloop neem ik je stap voor stap mee. Zo weet je wat je kunt verwachten en is er alle ruimte om je op je gemak te voelen.'
+		)}
 	>
 		{t('Zo verloopt een sessie')}
 	</PageHead>
@@ -127,7 +129,9 @@
 	<CtaBand
 		id="beginnen"
 		title={t('Een eerste stap naar verbinding')}
-		lead={t('Wil je eerst kennismaken of heb je vragen over een behandeling? Neem gerust contact met mij op. Samen kijken we wat bij jouw wensen en behoeften past.')}
+		lead={t(
+			'Wil je eerst kennismaken of heb je vragen over een behandeling? Neem gerust contact met mij op. Samen kijken we wat bij jouw wensen en behoeften past.'
+		)}
 		label={t('Plan een kennismaking')}
 		href={lhref('/contact')}
 		note={BRAND.disclaimer}

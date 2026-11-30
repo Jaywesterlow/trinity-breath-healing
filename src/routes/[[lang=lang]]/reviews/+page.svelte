@@ -58,7 +58,9 @@
 	<CtaBand
 		id="kennismaken"
 		title={t('Vrijblijvende kennismaking')}
-		lead={t('Een kennismakingsgesprek van 30 minuten is kosteloos en vrijblijvend. Tijdens dit gesprek bespreken we jouw wensen en kijken we samen welke behandeling bij jou past.')}
+		lead={t(
+			'Een kennismakingsgesprek van 30 minuten is kosteloos en vrijblijvend. Tijdens dit gesprek bespreken we jouw wensen en kijken we samen welke behandeling bij jou past.'
+		)}
 		label={t('Plan een kennismaking')}
 		href={lhref('/contact')}
 		note={BRAND.disclaimer}

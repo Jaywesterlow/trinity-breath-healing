@@ -19,7 +19,11 @@ export const load: PageLoad = async ({ url }) => {
 	};
 	const pageSpecific = [
 		buildBreadcrumb(stub.crumbs),
-		buildWebPage({ title: stub.title, description: stub.description, path: stripLocale(url.pathname) })
+		buildWebPage({
+			title: stub.title,
+			description: stub.description,
+			path: stripLocale(url.pathname)
+		})
 	];
 	return { meta, graph: buildGraph({ pageSpecific, path: stripLocale(url.pathname) }) };
 };

@@ -6,8 +6,8 @@
 	 * Built as a finished page with the biography left open, rather than left as
 	 * a "komt binnenkort" card, because the structure is the part that can be
 	 * decided without the practitioner and the words are the part that cannot.
-	 * A <Todo> marks a paragraph she writes; nothing here invents a
-	 * qualification, a year or a training she may not have.
+	 * Nothing here invents a qualification, a year or a training she may not
+	 * have; every paragraph is her own text.
 	 *
 	 * The copy that IS here is hers already: the introduction is the approved
 	 * landing-page text, imported from the same constant rather than reworded
@@ -27,7 +27,10 @@
 	import portrait from '$lib/images/about-portrait-1.svg?raw';
 	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { ABOUT_INTRO as ABOUT_INTRO_NL } from '$lib/content/about';
-	import { COMPLETED_TRAININGS as COMPLETED_TRAININGS_NL, PLANNED_TRAININGS as PLANNED_TRAININGS_NL } from '$lib/constants/trainings';
+	import {
+		COMPLETED_TRAININGS as COMPLETED_TRAININGS_NL,
+		PLANNED_TRAININGS as PLANNED_TRAININGS_NL
+	} from '$lib/constants/trainings';
 	import type { PageData } from './$types';
 	const BRAND = tx(BRAND_NL);
 	const ABOUT_INTRO = tx(ABOUT_INTRO_NL);
@@ -54,28 +57,42 @@
 	<PageSection id="verhaal" eyebrow={t('Mijn verhaal')} title={t('Hoe ik hier terechtkwam')}>
 		<!-- Her words, verbatim (WhatsApp, 2026-10-30). -->
 		<p class="about-page__body" use:reveal>
-			{t('Ook ik heb een periode gekend waarin ik vastliep en mezelf gaandeweg uit het oog verloor. Een ingrijpende periode in mijn leven werd voor mij het begin van verandering.')}
+			{t(
+				'Ook ik heb een periode gekend waarin ik vastliep en mezelf gaandeweg uit het oog verloor. Een ingrijpende periode in mijn leven werd voor mij het begin van verandering.'
+			)}
 		</p>
 		<p class="about-page__body" use:reveal>
-			{t('Ik voelde steeds sterker de behoefte om bewuster te leven, oude patronen te doorbreken en meer vanuit mijn eigen gevoel keuzes te maken. Dat bracht mij op een pad van persoonlijke ontwikkeling, waarin ik kennismaakte met ademwerk, lichaamsgerichte behandelingen en energetisch werk.')}
+			{t(
+				'Ik voelde steeds sterker de behoefte om bewuster te leven, oude patronen te doorbreken en meer vanuit mijn eigen gevoel keuzes te maken. Dat bracht mij op een pad van persoonlijke ontwikkeling, waarin ik kennismaakte met ademwerk, lichaamsgerichte behandelingen en energetisch werk.'
+			)}
 		</p>
 		<p class="about-page__body" use:reveal>
-			{t('Wat begon als een zoektocht naar meer balans en verbinding met mezelf, groeide uit tot een verlangen om ook anderen te begeleiden in hun eigen proces. Vanuit die ontwikkeling is Trinity Breath & Healing ontstaan.')}
+			{t(
+				'Wat begon als een zoektocht naar meer balans en verbinding met mezelf, groeide uit tot een verlangen om ook anderen te begeleiden in hun eigen proces. Vanuit die ontwikkeling is Trinity Breath & Healing ontstaan.'
+			)}
 		</p>
 	</PageSection>
 
 	<PageSection id="werk" eyebrow={t('In de sessie')} title={t('Hoe ik werk')}>
 		<p class="about-page__body" use:reveal>
-			{t('Er is tijdens een sessie geen moeten en geen tempo dat gehaald moet worden. Jouw lichaam bepaalt wat er op dat moment mogelijk is. Ik stem mijn begeleiding daarop af, met respect voor jouw grenzen en jouw eigen proces.')}
+			{t(
+				'Er is tijdens een sessie geen moeten en geen tempo dat gehaald moet worden. Jouw lichaam bepaalt wat er op dat moment mogelijk is. Ik stem mijn begeleiding daarop af, met respect voor jouw grenzen en jouw eigen proces.'
+			)}
 		</p>
 		<div class="about-page__more" use:reveal>
-			<ButtonLink label={t('Lees meer over mijn werkwijze')} href={lhref('/werkwijze')} variant="secondary" />
+			<ButtonLink
+				label={t('Lees meer over mijn werkwijze')}
+				href={lhref('/werkwijze')}
+				variant="secondary"
+			/>
 		</div>
 	</PageSection>
 
 	<PageSection id="opleiding" eyebrow={t('Achtergrond')} title={t('Opleiding en achtergrond')}>
 		<p class="about-page__body" use:reveal>
-			{t('Sinds 2024 verdiep ik mij met veel toewijding in persoonlijke ontwikkeling, lichaamsgericht werk en energetische behandelingen. Door het volgen van verschillende opleidingen en trainingen blijf ik mijn kennis en vaardigheden verdiepen. Voor mij is bewustwording een voortdurend proces van leren, ervaren en groeien.')}
+			{t(
+				'Sinds 2024 verdiep ik mij met veel toewijding in persoonlijke ontwikkeling, lichaamsgericht werk en energetische behandelingen. Door het volgen van verschillende opleidingen en trainingen blijf ik mijn kennis en vaardigheden verdiepen. Voor mij is bewustwording een voortdurend proces van leren, ervaren en groeien.'
+			)}
 		</p>
 		<!-- A ledger, like the one on the landing page: date on the left, course and
 		     school on the right, a rule between rows. -->
@@ -95,7 +112,9 @@
 		<CredentialBadge />
 
 		<p class="about-page__body" use:reveal>
-			{t('Ik ben aangesloten bij beroepsvereniging CAT Collectief (lidmaatschap per 2027). Daarmee val ik onder hun onafhankelijke klachtenregeling.')}
+			{t(
+				'Ik ben aangesloten bij beroepsvereniging CAT Collectief (lidmaatschap per 2027). Daarmee val ik onder hun onafhankelijke klachtenregeling.'
+			)}
 		</p>
 
 		{#if PLANNED_TRAININGS.length > 0}
@@ -113,7 +132,11 @@
 
 	<PageSection id="doe" eyebrow={t('Behandelingen')} title={t('Wat ik doe')} wide>
 		<p class="about-page__body about-page__body--intro" use:reveal>
-			{t('In de praktijk werk ik met')} {BRAND.services.length} {t('vormen van ademwerk, lichaamswerk en energetisch werk. Welke vorm het beste past, hangt af van wat er bij jou speelt — dat kijken we samen tijdens de kennismaking.')}
+			{t('In de praktijk werk ik met')}
+			{BRAND.services.length}
+			{t(
+				'vormen van ademwerk, lichaamswerk en energetisch werk. Welke vorm het beste past, hangt af van wat er bij jou speelt — dat kijken we samen tijdens de kennismaking.'
+			)}
 		</p>
 		<ul class="about-page__services">
 			{#each BRAND.services as service, i (service.slug)}
@@ -133,7 +156,10 @@
 		<p class="about-page__body" use:reveal>
 			{BRAND.practice.locationNote}
 			{BRAND.practice.homeVisitNote}
-			{BRAND.practice.remoteNote} {t('Mensen komen naar me toe uit')} {areaList} {t('en omgeving.')}
+			{BRAND.practice.remoteNote}
+			{t('Mensen komen naar me toe uit')}
+			{areaList}
+			{t('en omgeving.')}
 		</p>
 	</PageSection>
 
@@ -141,7 +167,9 @@
 		<div class="about-page__note" use:reveal>
 			<p>{BRAND.disclaimer}</p>
 			<p>
-				{t('Wat een sessie wel en niet is, en wanneer je beter eerst met je arts overlegt, staat uitgebreid op de')} <a class="link-underline" href={lhref('/disclaimer')}>{t('disclaimerpagina')}</a>.
+				{t(
+					'Wat een sessie wel en niet is, en wanneer je beter eerst met je arts overlegt, staat uitgebreid op de'
+				)} <a class="link-underline" href={lhref('/disclaimer')}>{t('disclaimerpagina')}</a>.
 			</p>
 		</div>
 	</PageSection>
@@ -149,7 +177,9 @@
 	<CtaBand
 		id="kennismaken"
 		title={t('Even kennismaken?')}
-		lead={t('Tijdens een kosteloze en vrijblijvende kennismaking van 30 minuten nemen we rustig de tijd om jouw wensen te bespreken en te kijken of mijn werkwijze bij jou past.')}
+		lead={t(
+			'Tijdens een kosteloze en vrijblijvende kennismaking van 30 minuten nemen we rustig de tijd om jouw wensen te bespreken en te kijken of mijn werkwijze bij jou past.'
+		)}
 		label={t('Plan een kennismaking')}
 		href={lhref('/contact')}
 	/>
