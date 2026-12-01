@@ -119,28 +119,30 @@
 			</thead>
 			<tbody>
 				<tr>
-					<td data-label="Doel">{t('Reageren op je bericht')}</td>
-					<td data-label="Gegevens">{t('Naam, e-mail, telefoon, bericht')}</td>
-					<td data-label="Grondslag (AVG)">{t('Toestemming (art. 6 lid 1 sub a)')}</td>
+					<td data-label={t('Doel')}>{t('Reageren op je bericht')}</td>
+					<td data-label={t('Gegevens')}>{t('Naam, e-mail, telefoon, bericht')}</td>
+					<td data-label={t('Grondslag (AVG)')}>{t('Toestemming (art. 6 lid 1 sub a)')}</td>
 				</tr>
 				<tr>
-					<td data-label="Doel">{t('Een afspraak inplannen en bevestigen')}</td>
-					<td data-label="Gegevens">{t('Naam, e-mail, datum en tijd')}</td>
-					<td data-label="Grondslag (AVG)"
+					<td data-label={t('Doel')}>{t('Een afspraak inplannen en bevestigen')}</td>
+					<td data-label={t('Gegevens')}>{t('Naam, e-mail, datum en tijd')}</td>
+					<td data-label={t('Grondslag (AVG)')}
 						>{t('Uitvoering van de overeenkomst (art. 6 lid 1 sub b)')}</td
 					>
 				</tr>
 				<tr>
-					<td data-label="Doel">{t('Een behandeling veilig en passend uitvoeren')}</td>
-					<td data-label="Gegevens">{t('Gezondheidsgegevens, aantekeningen')}</td>
-					<td data-label="Grondslag (AVG)"
+					<td data-label={t('Doel')}>{t('Een behandeling veilig en passend uitvoeren')}</td>
+					<td data-label={t('Gegevens')}>{t('Gezondheidsgegevens, aantekeningen')}</td>
+					<td data-label={t('Grondslag (AVG)')}
 						>{t('Uitdrukkelijke toestemming (art. 9 lid 2 sub a)')}</td
 					>
 				</tr>
 				<tr>
-					<td data-label="Doel">{t('Facturatie en administratie')}</td>
-					<td data-label="Gegevens">{t('Naam, adres, factuurgegevens')}</td>
-					<td data-label="Grondslag (AVG)">{t('Wettelijke verplichting (art. 6 lid 1 sub c)')}</td>
+					<td data-label={t('Doel')}>{t('Facturatie en administratie')}</td>
+					<td data-label={t('Gegevens')}>{t('Naam, adres, factuurgegevens')}</td>
+					<td data-label={t('Grondslag (AVG)')}
+						>{t('Wettelijke verplichting (art. 6 lid 1 sub c)')}</td
+					>
 				</tr>
 			</tbody>
 		</table>
@@ -164,34 +166,34 @@
 			</thead>
 			<tbody>
 				<tr>
-					<td data-label="Verwerker">{t('Vercel')}</td>
-					<td data-label="Waarvoor">{t('Hosting van de website en het formulierverkeer')}</td>
-					<td data-label="Waar staan de gegevens">{t('Europese Unie (regio Frankfurt)')}</td>
-					<td data-label="Toegang van buiten de EU">{t('Ja — Verenigde Staten')}</td>
+					<td data-label={t('Verwerker')}>{t('Vercel')}</td>
+					<td data-label={t('Waarvoor')}>{t('Hosting van de website en het formulierverkeer')}</td>
+					<td data-label={t('Waar staan de gegevens')}>{t('Europese Unie (regio Frankfurt)')}</td>
+					<td data-label={t('Toegang van buiten de EU')}>{t('Ja — Verenigde Staten')}</td>
 				</tr>
 				<tr>
-					<td data-label="Verwerker">{t('Resend')}</td>
-					<td data-label="Waarvoor"
+					<td data-label={t('Verwerker')}>{t('Resend')}</td>
+					<td data-label={t('Waarvoor')}
 						>{t('Afleveren van formulierinzendingen en bevestigingsmails')}</td
 					>
-					<td data-label="Waar staan de gegevens">{t('Europese Unie (regio Ierland)')}</td>
-					<td data-label="Toegang van buiten de EU">{t('Ja — Verenigde Staten')}</td>
+					<td data-label={t('Waar staan de gegevens')}>{t('Europese Unie (regio Ierland)')}</td>
+					<td data-label={t('Toegang van buiten de EU')}>{t('Ja — Verenigde Staten')}</td>
 				</tr>
 				<tr>
-					<td data-label="Verwerker">{t('Supabase')}</td>
-					<td data-label="Waarvoor">
+					<td data-label={t('Verwerker')}>{t('Supabase')}</td>
+					<td data-label={t('Waarvoor')}>
 						{t(
 							'Het vastleggen van bezette afspraakmomenten. Hierin staan alleen de datum, de tijd en de status van een aanvraag — geen naam, geen e-mailadres en niets over je klacht.'
 						)}
 					</td>
-					<td data-label="Waar staan de gegevens">{t('Europese Unie (regio Ierland)')}</td>
-					<td data-label="Toegang van buiten de EU">{t('Ja — Verenigde Staten')}</td>
+					<td data-label={t('Waar staan de gegevens')}>{t('Europese Unie (regio Ierland)')}</td>
+					<td data-label={t('Toegang van buiten de EU')}>{t('Ja — Verenigde Staten')}</td>
 				</tr>
 				<tr>
-					<td data-label="Verwerker">{t('TransIP')}</td>
-					<td data-label="Waarvoor">{t('De mailbox waarin je bericht binnenkomt')}</td>
-					<td data-label="Waar staan de gegevens">{t('Nederland')}</td>
-					<td data-label="Toegang van buiten de EU">{t('Nee')}</td>
+					<td data-label={t('Verwerker')}>{t('TransIP')}</td>
+					<td data-label={t('Waarvoor')}>{t('De mailbox waarin je bericht binnenkomt')}</td>
+					<td data-label={t('Waar staan de gegevens')}>{t('Nederland')}</td>
+					<td data-label={t('Toegang van buiten de EU')}>{t('Nee')}</td>
 				</tr>
 			</tbody>
 		</table>

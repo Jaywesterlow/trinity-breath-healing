@@ -98,7 +98,7 @@
 					aria-describedby={errors.voornaam ? 'contact-voornaam-error' : undefined}
 				/>
 				{#if errors.voornaam}
-					<p class="field__error" id="contact-voornaam-error">{errors.voornaam}</p>
+					<p class="field__error" id="contact-voornaam-error">{t(errors.voornaam)}</p>
 				{/if}
 			</div>
 
@@ -116,7 +116,7 @@
 					aria-describedby={errors.achternaam ? 'contact-achternaam-error' : undefined}
 				/>
 				{#if errors.achternaam}
-					<p class="field__error" id="contact-achternaam-error">{errors.achternaam}</p>
+					<p class="field__error" id="contact-achternaam-error">{t(errors.achternaam)}</p>
 				{/if}
 			</div>
 		</div>
@@ -136,7 +136,7 @@
 				aria-describedby={errors.email ? 'contact-email-error' : undefined}
 			/>
 			{#if errors.email}
-				<p class="field__error" id="contact-email-error">{errors.email}</p>
+				<p class="field__error" id="contact-email-error">{t(errors.email)}</p>
 			{/if}
 		</div>
 
@@ -159,7 +159,7 @@
 				/>
 			</div>
 			{#if errors.telefoon}
-				<p class="field__error" id="contact-telefoon-error">{errors.telefoon}</p>
+				<p class="field__error" id="contact-telefoon-error">{t(errors.telefoon)}</p>
 			{/if}
 		</div>
 
@@ -175,7 +175,7 @@
 				aria-invalid={errors.bericht ? 'true' : undefined}
 				aria-describedby={errors.bericht ? 'contact-bericht-error' : undefined}></textarea>
 			{#if errors.bericht}
-				<p class="field__error" id="contact-bericht-error">{errors.bericht}</p>
+				<p class="field__error" id="contact-bericht-error">{t(errors.bericht)}</p>
 			{/if}
 		</div>
 
@@ -201,16 +201,16 @@
 				role="status"
 				aria-live="polite"
 			>
-				{statusMessage}
+				{t(statusMessage)}
 			</p>
 			<button
 				class="form__submit btn-pill btn-host text-roll"
 				class:roll-host={!sending}
 				type="submit"
 				disabled={sending}
-				data-label={sending ? 'Versturen…' : 'Verstuur email'}
+				data-label={t(sending ? 'Versturen…' : 'Verstuur email')}
 			>
-				<span class="text-roll__face">{sending ? 'Versturen…' : 'Verstuur email'}</span>
+				<span class="text-roll__face">{t(sending ? 'Versturen…' : 'Verstuur email')}</span>
 			</button>
 		</div>
 

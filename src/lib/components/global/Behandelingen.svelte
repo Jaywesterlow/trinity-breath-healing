@@ -2241,7 +2241,7 @@
 							type="button"
 							class="treatments__dot-visual"
 							class:treatments__dot-visual--active={isServiceCentred(s)}
-							aria-label={`Ga naar ${service.label}`}
+							aria-label={tr('Ga naar {name}', { name: tr(service.label) })}
 							onclick={() => goTo(nearestCopyOf(s))}
 						></button>
 					</li>

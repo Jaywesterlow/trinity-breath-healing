@@ -94,7 +94,7 @@
 			<enhanced:img
 				class="about__photo"
 				src={photo}
-				alt={`Portret van ${BRAND.practitionerFullName}`}
+				alt={t('Portret van {name}', { name: BRAND.practitionerFullName })}
 				sizes="(min-width: 1100px) 34rem, 17.5rem"
 				loading="lazy"
 				decoding="async"

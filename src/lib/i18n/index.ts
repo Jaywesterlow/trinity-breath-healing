@@ -57,6 +57,7 @@ export function translateIfKnown(locale: Locale, key: string): string {
 
 /** Translate a Dutch source string into `locale`. */
 export function translate(locale: Locale, key: string, vars?: Vars): string {
+	if (!key) return key;
 	const dict = dicts[locale];
 	let s = dict?.[key];
 	if (s === undefined && done[locale]?.has(key)) s = key;

@@ -144,7 +144,7 @@
 					>
 					<span
 						class="route__cta btn-pill btn-host text-roll roll-host"
-						data-label="Kies een datum"
+						data-label={t('Kies een datum')}
 					>
 						<span class="text-roll__face">{t('Kies een datum')}</span>
 					</span>
@@ -178,7 +178,7 @@
 					</span>
 					<span
 						class="route__cta btn-pill btn-host text-roll roll-host"
-						data-label="Schrijf een bericht"
+						data-label={t('Schrijf een bericht')}
 					>
 						<span class="text-roll__face">{t('Schrijf een bericht')}</span>
 					</span>
@@ -208,7 +208,7 @@
 							stroke-linejoin="round"
 						/>
 					</svg>
-					{active === 'form' ? 'Liever een afspraak plannen' : 'Liever een bericht sturen'}
+					{t(active === 'form' ? 'Liever een afspraak plannen' : 'Liever een bericht sturen')}
 				</button>
 				<div class="contact__panel">
 					<div class="contact__pane" hidden={active === 'meeting'}>

@@ -669,7 +669,7 @@
 				{:else if step === 'klaar'}
 					<div class="planner__done" role="status">
 						<p class="planner__date">{chosenLabel}</p>
-						<p class="planner__done-text">{confirmation}</p>
+						<p class="planner__done-text">{t(confirmation)}</p>
 					</div>
 				{:else}
 					<p class="planner__date">{chosenLabel}</p>
@@ -688,7 +688,7 @@
 									aria-describedby={errors.voornaam ? 'booking-voornaam-error' : undefined}
 								/>
 								{#if errors.voornaam}
-									<p class="planner__error" id="booking-voornaam-error">{errors.voornaam}</p>
+									<p class="planner__error" id="booking-voornaam-error">{t(errors.voornaam)}</p>
 								{/if}
 							</div>
 
@@ -705,7 +705,7 @@
 									aria-describedby={errors.achternaam ? 'booking-achternaam-error' : undefined}
 								/>
 								{#if errors.achternaam}
-									<p class="planner__error" id="booking-achternaam-error">{errors.achternaam}</p>
+									<p class="planner__error" id="booking-achternaam-error">{t(errors.achternaam)}</p>
 								{/if}
 							</div>
 						</div>
@@ -724,7 +724,7 @@
 								aria-describedby={errors.email ? 'booking-email-error' : undefined}
 							/>
 							{#if errors.email}
-								<p class="planner__error" id="booking-email-error">{errors.email}</p>
+								<p class="planner__error" id="booking-email-error">{t(errors.email)}</p>
 							{/if}
 						</div>
 
@@ -742,7 +742,7 @@
 								aria-describedby={errors.klachten ? 'booking-klachten-error' : undefined}
 							></textarea>
 							{#if errors.klachten}
-								<p class="planner__error" id="booking-klachten-error">{errors.klachten}</p>
+								<p class="planner__error" id="booking-klachten-error">{t(errors.klachten)}</p>
 							{/if}
 						</div>
 
@@ -760,7 +760,7 @@
 					</div>
 
 					{#if sendError}
-						<p class="planner__error planner__error--form" role="alert">{sendError}</p>
+						<p class="planner__error planner__error--form" role="alert">{t(sendError)}</p>
 					{/if}
 				{/if}
 			</div>
@@ -838,7 +838,7 @@
 					class="planner__proceed btn-pill btn-host text-roll roll-host"
 					type="button"
 					onclick={restart}
-					data-label="Nog een moment plannen"
+					data-label={t('Nog een moment plannen')}
 				>
 					<span class="text-roll__face">{t('Nog een moment plannen')}</span>
 				</button>
@@ -873,9 +873,9 @@
 						type="button"
 						disabled={!detailsReady || sending}
 						onclick={book}
-						data-label={sending ? 'Versturen…' : 'Verzenden'}
+						data-label={t(sending ? 'Versturen…' : 'Verzenden')}
 					>
-						<span class="text-roll__face">{sending ? 'Versturen…' : 'Verzenden'}</span>
+						<span class="text-roll__face">{t(sending ? 'Versturen…' : 'Verzenden')}</span>
 					</button>
 				{/if}
 			{/if}
