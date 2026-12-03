@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	/**
 	 * Country dial-code picker for the contact form's phone field.
 	 *
@@ -93,7 +94,7 @@
 		type="button"
 		aria-haspopup="listbox"
 		aria-expanded={open}
-		aria-label="Landcode, nu {selected.name} {selected.dial}"
+		aria-label={t('Landcode, nu {name} {dial}', { name: t(selected.name), dial: selected.dial })}
 		onclick={() => (open ? closeList(false) : openList())}
 		onkeydown={onButtonKeydown}
 	>
@@ -120,7 +121,7 @@
 			class="prefix__list"
 			role="listbox"
 			tabindex="-1"
-			aria-label="Kies een landcode"
+			aria-label={t('Kies een landcode')}
 			aria-activedescendant="prefix-option-{COUNTRIES[activeIndex]!.code}"
 			bind:this={listbox}
 			onkeydown={onListKeydown}

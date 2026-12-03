@@ -84,10 +84,17 @@ for (const file of htmlFiles) {
 		expect(root.querySelector("link[rel='alternate'][hreflang='x-default']")).not.toBeNull();
 	});
 
-	test(`${rel}: og:locale === nl_NL (WARNING-3)`, () => {
+	/* nl_NL on the Dutch pages, en_GB on their English twins under /en. */
+	const wantLocale = rel === 'en.html' || rel.startsWith('en/') ? 'en_GB' : 'nl_NL';
+	test(`${rel}: og:locale === ${wantLocale} (WARNING-3)`, () => {
 		const root = parse(readFileSync(file, 'utf8'));
 		const ogLocale = root.querySelector("meta[property='og:locale']")?.getAttribute('content');
-		expect(ogLocale).toBe('nl_NL');
+		expect(ogLocale).toBe(wantLocale);
+	});
+
+	test(`${rel}: hreflang pairs the Dutch page with its English twin`, () => {
+		const root = parse(readFileSync(file, 'utf8'));
+		expect(root.querySelector("link[rel='alternate'][hreflang='en']")).not.toBeNull();
 	});
 
 	test(`${rel}: all required OG tags present`, () => {

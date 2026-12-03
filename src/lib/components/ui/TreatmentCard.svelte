@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * The one place these cards' size/padding/layout is defined. Used
 	 * identically for all 5 Behandelingen cards — no per-item branching in
@@ -92,14 +93,14 @@
      affordance. The whole card is the link, the arrow is decoration on it, and
      one cursor label covers both. -->
 <a
-	href={buttonHref}
+	href={lhref(buttonHref)}
 	class="tcard"
-	aria-label={`${buttonLabel} over ${label}`}
+	aria-label={t('{button} over {label}', { button: t(buttonLabel), label: t(label) })}
 	draggable="false"
 	aria-hidden={duplicate ? 'true' : undefined}
 	tabindex={duplicate ? -1 : undefined}
 	onclick={onCardClick}
-	data-tooltip="Lees meer over {label}"
+	data-tooltip={t('Lees meer over {label}', { label: t(label) })}
 	data-tooltip-icon="page"
 	style:--paint={paint}
 	use:magnetic={{ enabled: isMagnetic, dragging }}
@@ -124,7 +125,7 @@
 	     fixed distance guessed per breakpoint — see .tcard__desc-wrap. -->
 	<div class="tcard__footer">
 		<div class="tcard__bottom">
-			<p class="tcard__title">{label}</p>
+			<p class="tcard__title">{t(label)}</p>
 
 			<!-- Decoration, not a control — the whole card is the link. The card's
 			     hover only makes an outer ring appear around it; the swap and the
@@ -163,7 +164,7 @@
 		     never {#if hovered}. Conditionally-rendered content is invisible
 		     to AI crawlers, and this project is judged first on AEO. -->
 		<div class="tcard__desc-wrap">
-			<p class="tcard__description">{description}</p>
+			<p class="tcard__description">{t(description)}</p>
 		</div>
 	</div>
 </a>

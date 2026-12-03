@@ -29,6 +29,8 @@ jobs:
         run: npm run build
         env:
           PUBLIC_SITE_URL: https://trinity-breath-healing.vercel.app
+          # Untranslated strings render as ⟦…⟧ so the i18n audit below can find them.
+          VITE_I18N_STRICT: '1'
 
       - name: Unit tests
         run: npm run test:unit -- --run
@@ -77,6 +79,9 @@ jobs:
 
       - name: JSON-LD audit — schema types, WebPage.dateModified, FAQPage policy (SCH-08/SEO-09/WARNING-2)
         run: npm run audit:json-ld
+
+      - name: English pages fully English — no untranslated text, no links out of /en
+        run: npm run audit:i18n
 
       - name: Placeholder grep (informational — non-blocking until Phase 4 / LGL-11)
         run: bash scripts/grep-placeholders.sh

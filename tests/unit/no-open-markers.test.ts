@@ -11,14 +11,9 @@ import { join } from 'node:path';
  * It must only ever shrink: fill a marker, then lower its count here. Adding a
  * new <Todo> to a route, or raising a count, fails this test.
  *
- * Open on 2026-11-24 (each waits on the practitioner or a reviewed text):
- *  - privacyverklaring: non-EU access cell, retention period
- *  - algemene-voorwaarden: fee for cancelling inside the term, complaints scheme
+ * None open since 2026-11-30: the last four were filled from her earlier answers.
  */
-const KNOWN_OPEN: Record<string, number> = {
-	'src/routes/privacyverklaring/+page.svelte': 2,
-	'src/routes/algemene-voorwaarden/+page.svelte': 2
-};
+const KNOWN_OPEN: Record<string, number> = {};
 
 function walk(dir: string): string[] {
 	return readdirSync(dir).flatMap((name) => {

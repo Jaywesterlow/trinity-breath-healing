@@ -8,6 +8,16 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from '@testing-library/svelte';
+
+/* Head reads the current URL and route from $app/state to tell Dutch from
+   English. A mutable stand-in: Dutch /test by default, switched per test. */
+const appPage = vi.hoisted(() => ({
+	url: new URL('https://test.example.com/test'),
+	route: { id: '/[[lang=lang]]/test' as string | null },
+	params: {} as Record<string, string>
+}));
+vi.mock('$app/state', () => ({ page: appPage }));
+
 import { Head } from '$lib/components/seo';
 import type { PageMeta } from '$lib/seo/types';
 
@@ -34,6 +44,8 @@ const baseMeta: PageMeta = {
 beforeEach(() => {
 	// Clean up document.head between tests
 	document.head.innerHTML = '';
+	appPage.url = new URL('https://test.example.com/test');
+	appPage.params = {};
 });
 
 describe('Head component (src/lib/components/Head.svelte)', () => {
@@ -122,5 +134,29 @@ describe('Head component (src/lib/components/Head.svelte)', () => {
 		const ogLocale = document.head.querySelector('meta[property="og:locale"]');
 		expect(ogLocale, 'og:locale must be present (WARNING-3)').not.toBeNull();
 		expect(ogLocale!.getAttribute('content')).toBe('nl_NL');
+	});
+
+	it('pairs the Dutch page with its English twin (hreflang nl + en)', () => {
+		render(Head, { props: { meta: baseMeta } });
+		const en = document.head.querySelector('link[rel="alternate"][hreflang="en"]');
+		expect(en!.getAttribute('href')).toBe('https://test.example.com/en/test');
+		expect(document.head.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe(
+			'https://test.example.com/test'
+		);
+	});
+
+	it('on the English page: canonical is /en/…, og:locale is English', () => {
+		appPage.url = new URL('https://test.example.com/en/test');
+		appPage.params = { lang: 'en' };
+		render(Head, { props: { meta: baseMeta } });
+		expect(document.head.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe(
+			'https://test.example.com/en/test'
+		);
+		expect(document.head.querySelector('meta[property="og:locale"]')!.getAttribute('content')).toBe(
+			'en_GB'
+		);
+		expect(document.head.querySelector('link[hreflang="x-default"]')!.getAttribute('href')).toBe(
+			'https://test.example.com/test'
+		);
 	});
 });

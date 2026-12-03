@@ -2,7 +2,10 @@
 	import { page } from '$app/stores';
 	import NavLogo from './NavLogo.svelte';
 	import NavCta from './NavCta.svelte';
+	import LangSwitch from './LangSwitch.svelte';
 	import { ButtonLink } from '$lib/components/ui/interactions';
+	import { t, lhref } from '$lib/i18n/t';
+	import { stripLocale } from '$lib/i18n';
 
 	const NAV_LINKS = [
 		{ path: '/', label: 'Home' },
@@ -13,6 +16,9 @@
 		{ path: '/over-mij', label: 'Over mij' },
 		{ path: '/contact', label: 'Contact' }
 	] as const;
+
+	/** The current page without its /en prefix, to compare against NAV_LINKS. */
+	const here = $derived(stripLocale($page.url.pathname));
 
 	let menuOpen = $state(false);
 	let hamburgerEl: HTMLButtonElement | null = $state(null);
@@ -30,7 +36,7 @@
 	//     usual muted green would vanish into the green image.
 	// scrollY is 0 on the server, so the prerendered home page already has the clear, cream
 	// nav: no flash on load.
-	const onHome = $derived($page.url.pathname === '/');
+	const onHome = $derived(here === '/');
 	let heroUnderNav = $state(true);
 	$effect(() => {
 		void scrollY;
@@ -83,56 +89,60 @@
 		class:nav--open={menuOpen}
 		class:nav--over-hero={overHero}
 		class:nav--clear={clear}
-		aria-label="Site navigatie"
+		aria-label={t('Site navigatie')}
 	>
 		<div class="nav__inner">
 			<NavLogo inverted={menuOpen || overHero} />
 
 			<!-- Desktop nav links — hidden on mobile -->
-			<div class="nav__links" aria-label="Hoofdnavigatie">
+			<div class="nav__links" aria-label={t('Hoofdnavigatie')}>
 				{#each NAV_LINKS as link (link.path)}
 					<a
-						href={link.path}
+						href={lhref(link.path)}
 						class="nav__link"
-						class:nav__link--active={$page.url.pathname === link.path}
-						aria-current={$page.url.pathname === link.path ? 'page' : undefined}
+						class:nav__link--active={here === link.path}
+						aria-current={here === link.path ? 'page' : undefined}
 					>
-						{link.label}
+						{t(link.label)}
 					</a>
 				{/each}
 			</div>
 
-			<!-- Desktop CTA — hidden on mobile -->
-			<NavCta />
+			<div class="nav__end">
+				<LangSwitch inverted={menuOpen || overHero} />
 
-			<!-- Mobile hamburger — 44×44 touch target -->
-			<button
-				bind:this={hamburgerEl}
-				class="hamburger"
-				aria-label={menuOpen ? 'Menu sluiten' : 'Menu openen'}
-				aria-expanded={menuOpen}
-				aria-controls="mobile-menu"
-				onclick={toggleMenu}
-			>
-				<svg
-					class="dot-grid"
-					style="transform: rotate({rotation}deg)"
-					width="21"
-					height="21"
-					viewBox="0 0 21 21"
-					aria-hidden="true"
+				<!-- Desktop CTA — hidden on mobile -->
+				<NavCta />
+
+				<!-- Mobile hamburger — 44×44 touch target -->
+				<button
+					bind:this={hamburgerEl}
+					class="hamburger"
+					aria-label={menuOpen ? t('Menu sluiten') : t('Menu openen')}
+					aria-expanded={menuOpen}
+					aria-controls="mobile-menu"
+					onclick={toggleMenu}
 				>
-					<circle cx="1.5" cy="1.5" r="1.5" />
-					<circle cx="10.5" cy="1.5" r="1.5" />
-					<circle cx="19.5" cy="1.5" r="1.5" />
-					<circle cx="1.5" cy="10.5" r="1.5" />
-					<circle cx="10.5" cy="10.5" r="1.5" />
-					<circle cx="19.5" cy="10.5" r="1.5" />
-					<circle cx="1.5" cy="19.5" r="1.5" />
-					<circle cx="10.5" cy="19.5" r="1.5" />
-					<circle cx="19.5" cy="19.5" r="1.5" />
-				</svg>
-			</button>
+					<svg
+						class="dot-grid"
+						style="transform: rotate({rotation}deg)"
+						width="21"
+						height="21"
+						viewBox="0 0 21 21"
+						aria-hidden="true"
+					>
+						<circle cx="1.5" cy="1.5" r="1.5" />
+						<circle cx="10.5" cy="1.5" r="1.5" />
+						<circle cx="19.5" cy="1.5" r="1.5" />
+						<circle cx="1.5" cy="10.5" r="1.5" />
+						<circle cx="10.5" cy="10.5" r="1.5" />
+						<circle cx="19.5" cy="10.5" r="1.5" />
+						<circle cx="1.5" cy="19.5" r="1.5" />
+						<circle cx="10.5" cy="19.5" r="1.5" />
+						<circle cx="19.5" cy="19.5" r="1.5" />
+					</svg>
+				</button>
+			</div>
 		</div>
 	</nav>
 
@@ -143,23 +153,23 @@
 		class:mobile-menu--open={menuOpen}
 		role="dialog"
 		aria-modal="true"
-		aria-label="Mobiel navigatiemenu"
+		aria-label={t('Mobiel navigatiemenu')}
 		{...{ inert: menuOpen ? undefined : true }}
 	>
 		{#each NAV_LINKS as link (link.path)}
 			<a
-				href={link.path}
+				href={lhref(link.path)}
 				class="mobile-menu__link"
-				class:mobile-menu__link--active={$page.url.pathname === link.path}
-				aria-current={$page.url.pathname === link.path ? 'page' : undefined}
+				class:mobile-menu__link--active={here === link.path}
+				aria-current={here === link.path ? 'page' : undefined}
 				onclick={closeMenu}
 				tabindex={menuOpen ? 0 : -1}
 			>
-				{link.label}
+				{t(link.label)}
 			</a>
 		{/each}
 		<div class="mobile-menu__cta">
-			<ButtonLink label="Maak een afspraak" href="/contact" onclick={closeMenu} />
+			<ButtonLink label={t('Maak een afspraak')} href={lhref('/contact')} onclick={closeMenu} />
 		</div>
 	</div>
 </header>
@@ -200,6 +210,14 @@
 		max-width: var(--container-max);
 		margin: 0 auto;
 		padding: var(--space-5) var(--space-6);
+	}
+
+	/* Language switch, booking button and menu button, together on the right. */
+	.nav__end {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		flex-shrink: 0;
 	}
 
 	/* ─── Desktop elements hidden on mobile ─── */

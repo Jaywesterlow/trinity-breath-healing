@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * /behandelingen — the same treatments, reached from the other end.
 	 *
@@ -14,11 +15,13 @@
 	 */
 	import { Breadcrumbs } from '$lib/components/ui';
 	import { PageShell, PageHead, PageSection, CtaBand } from '$lib/components/page';
-	import { BRAND } from '$lib/constants/brand';
-	import { KLACHTEN } from '$lib/content/klachten';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
+	import { KLACHTEN as KLACHTEN_NL } from '$lib/content/klachten';
 	import { reveal } from '$lib/actions/reveal';
 	import { paintGreen } from '$lib/paint';
 	import type { PageData } from './$types';
+	const BRAND = tx(BRAND_NL);
+	const KLACHTEN = tx(KLACHTEN_NL);
 
 	let { data }: { data: PageData } = $props();
 
@@ -29,10 +32,12 @@
 
 <PageShell>
 	<PageHead
-		eyebrow="Behandelingen"
-		lead="Je hoeft niet precies te weten welke behandeling bij je past. Misschien ervaar je stress, vermoeidheid, onrust of voel je dat je uit balans bent. Kijk rustig wat je herkent. Samen kijken we wat bij jou past."
+		eyebrow={t('Behandelingen')}
+		lead={t(
+			'Je hoeft niet precies te weten welke behandeling bij je past. Misschien ervaar je stress, vermoeidheid, onrust of voel je dat je uit balans bent. Kijk rustig wat je herkent. Samen kijken we wat bij jou past.'
+		)}
 	>
-		Waar kom je mee?
+		{t('Waar kom je mee?')}
 	</PageHead>
 
 	<!-- Eight complaints (Kinderen en gezinnen 2026-11-11) as green watercolour cards (2026-10-29, owner: the cards get
@@ -50,7 +55,7 @@
 						<li>
 							<a
 								class="chip btn-pill btn-host text-roll roll-host"
-								href="/diensten/{slug}"
+								href={lhref(`/diensten/${slug}`)}
 								data-label={nameOf(slug)}
 							>
 								<span class="text-roll__face">{nameOf(slug)}</span>
@@ -63,26 +68,30 @@
 	</ul>
 
 	<p class="klachten__alt" use:reveal>
-		Liever per behandeling lezen?
-		<a class="link-underline" href="/diensten">Bekijk alle diensten op naam</a>.
+		{t('Liever per behandeling lezen?')}
+		<a class="link-underline" href={lhref('/diensten')}>{t('Bekijk alle diensten op naam')}</a>.
 	</p>
 
 	<!-- Her "Aanvullende ondersteuning" (WhatsApp 2026-10-31, 21:24) and the note she sent
 	     at 21:53 said the same thing, so this is one block: the first, plus the note's
 	     "Ik stel geen diagnoses". The band below carries no note for the same reason. -->
-	<PageSection id="aanvullend" title="Aanvullende ondersteuning">
+	<PageSection id="aanvullend" title={t('Aanvullende ondersteuning')}>
 		<p class="aanvullend" use:reveal>
-			De behandelingen bij Trinity Breath &amp; Healing zijn gericht op ontspanning, bewustwording
-			en persoonlijk welzijn. {BRAND.disclaimer}
+			{t(
+				'De behandelingen bij Trinity Breath & Healing zijn gericht op ontspanning, bewustwording en persoonlijk welzijn.'
+			)}
+			{BRAND.disclaimer}
 		</p>
 	</PageSection>
 
 	<CtaBand
 		id="verder"
-		title="Staat jouw hulpvraag er niet bij?"
-		lead="Dat is helemaal niet erg. Tijdens een kennismakingsgesprek van 30 minuten bespreken we wat je ervaart en waar je behoefte aan hebt. Samen kijken we welke behandeling bij jou past."
-		label="Plan een kennismaking"
-		href="/contact"
+		title={t('Staat jouw hulpvraag er niet bij?')}
+		lead={t(
+			'Dat is helemaal niet erg. Tijdens een kennismakingsgesprek van 30 minuten bespreken we wat je ervaart en waar je behoefte aan hebt. Samen kijken we welke behandeling bij jou past.'
+		)}
+		label={t('Plan een kennismaking')}
+		href={lhref('/contact')}
 	/>
 </PageShell>
 

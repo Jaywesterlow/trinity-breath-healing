@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * ServiceModal — near-fullscreen detail view for one Behandelingen service
 	 * (260810-mdl). Opens out of the carousel's centre card; see
@@ -136,8 +137,8 @@
 		type="button"
 		class="service-modal__close service-modal__control"
 		onclick={onClose}
-		aria-label="Sluiten"
-		data-tooltip="Sluiten"
+		aria-label={t('Sluiten')}
+		data-tooltip={t('Sluiten')}
 	>
 		<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 			<path
@@ -153,8 +154,8 @@
 		type="button"
 		class="service-modal__nav service-modal__nav--prev service-modal__control arrow-swap roll-host"
 		onclick={onPrev}
-		aria-label={`Vorige behandeling: ${prevName}`}
-		data-tooltip={`Vorige: ${prevName}`}
+		aria-label={t('Vorige behandeling: {name}', { name: t(prevName) })}
+		data-tooltip={t('Vorige: {name}', { name: t(prevName) })}
 	>
 		<span class="arrow-swap__glyph arrow-swap__glyph--out">
 			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -183,8 +184,8 @@
 		type="button"
 		class="service-modal__nav service-modal__nav--next service-modal__control arrow-swap roll-host"
 		onclick={onNext}
-		aria-label={`Volgende behandeling: ${nextName}`}
-		data-tooltip={`Volgende: ${nextName}`}
+		aria-label={t('Volgende behandeling: {name}', { name: t(nextName) })}
+		data-tooltip={t('Volgende: {name}', { name: t(nextName) })}
 	>
 		<span class="arrow-swap__glyph arrow-swap__glyph--out">
 			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -261,12 +262,12 @@
 								<p class="service-modal__intro">{para}</p>
 							{/each}
 							<div class="service-modal__cta">
-								<ButtonLink label="Naar de pagina" href={`/diensten/${service.slug}`} />
+								<ButtonLink label={t('Naar de pagina')} href={lhref(`/diensten/${service.slug}`)} />
 							</div>
 						</div>
 
 						<div class="service-modal__helps">
-							<h4 class="service-modal__helps-title">Kan ondersteuning bieden bij</h4>
+							<h4 class="service-modal__helps-title">{t('Kan ondersteuning bieden bij')}</h4>
 							<ul class="service-modal__helps-list">
 								{#each service.helpsWith as item (item)}
 									<li>{item}</li>

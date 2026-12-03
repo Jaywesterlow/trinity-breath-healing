@@ -21,6 +21,13 @@ machine can check is checked, and anything it cannot is dated.
 
 ## 0. Where we actually left off
 
+**Stand 2026-11-30 (branch `claude/trinity-i18n-en`, not live until Jay approves the screenshots).**
+English version: every page also at `/en/…`, translations in `src/lib/i18n/en.json`
+(keyed by the Dutch text; see `src/lib/i18n/index.ts`), NL/EN switch in the bar, hreflang
+in the head and the sitemap. `npm run audit:i18n` (in CI) fails on untranslated text or a
+link out of `/en`. The last four legal placeholders were filled from her earlier answers
+and CAT Collectief (from 2027) is on the site; see §0a "Ingevuld op 30-11".
+
 **Stand 2026-11-24.** The site is live and up to date on `main`. What is left is almost
 all content from Brigitte (§0a) plus a few account steps for Jay (§3). Recent:
 
@@ -54,13 +61,30 @@ Everything only she can answer, one list, in her language so it can be sent as i
 Started 2026-11-01 from her WhatsApp of 31-10 and her form. Strike items here as they
 come back. This replaces asking from memory; `.planning/notes/VAN-BRIGITTE.md` is older.
 
+### Ingevuld op 30-11 (Jay: aannames uit haar eerdere antwoorden, Brigitte niet benaderen)
+
+Alle zichtbare open plekken zijn weg. Wat ik heb aangenomen, zodat het kan worden nagekeken:
+
+- **Niet verschijnen zonder bericht** (voorwaarden art. 5): "dan kan de praktijk het
+  volledige tarief in rekening brengen". Aanname: "kan", niet "zal"; ze wil geen borg en
+  alleen optreden bij misbruik.
+- **Klachten** (art. 10): de klachtenregeling van CAT Collectief, "lidmaatschap per 2027".
+  CAT staat ook op `/over-mij` (Jay: zet het erop zoals het is).
+- **TransIP, toegang van buiten de EU**: "Nee". Aanname: Nederlands bedrijf, mailbox in NL.
+  Technisch nog te bevestigen (Jay en ik).
+- **Bewaartermijn behandelaantekeningen**: 20 jaar na de laatste behandeling (WGBO).
+- **Beltijden** blijven 09:00–17:00 (stond er al; geen antwoord van haar).
+- **Niet in te vullen uit haar antwoorden, terug naar dit dossier:** `/artikelen` heeft geen
+  artikelen. De pagina blijft een noindex-stub ("Nog niets te lezen") tot er een stuk is.
+  `/over-mij` blijft noindex (Jay, 24-11), al heeft de pagina geen open plekken meer.
+
 ### Stand 24-11: wat Jay eerst met Brigitte moet bevestigen
 
 Uit haar WhatsApp, maar bewust **niet** op de site gezet (Jay, 2026-11-24): haar appjes zijn
 haar woorden, geen geverifieerde medische of juridische bron. Klinische en juridische tekst
 blijft zoals hij was tot Jay of Brigitte het bevestigt.
 
-- [ ] **CAT Collectief.** Haar woorden (10-11, 17:12–18:22): "ik heb me aangemeld bij Cat",
+- [x] **CAT Collectief.** *Op de site sinds 30-11 als "lidmaatschap per 2027" (Jay).* Haar woorden (10-11, 17:12–18:22): "ik heb me aangemeld bij Cat",
       "CAT Collectief", "Ik heb de cat voor 2027". Te bevestigen: is ze nu lid, of gaat het
       lidmaatschap pas in 2027 in? Tot dan blijven de klachtenregeling in
       `/algemene-voorwaarden` (artikel 10) en de beroepsvereniging op `/over-mij` open.
@@ -79,7 +103,7 @@ blijft zoals hij was tot Jay of Brigitte het bevestigt.
       als beleid van de praktijk. Laten bevestigen dat dat zo bedoeld is, niet als
       veiligheidsadvies.
 - [ ] **Mailbox** voor de privacyverklaring (info@ of Gmail): geen expliciete keuze van haar.
-- [ ] **Bewaartermijn** aantekeningen van behandelingen.
+- [x] **Bewaartermijn** aantekeningen van behandelingen. *30-11: 20 jaar (WGBO), aanname.*
 - [ ] **Vijf veelgestelde vragen** van cliënten met haar antwoorden.
 - [ ] **Portretfoto** (is de huidige echt zij?) en eventueel een foto van de praktijkruimte.
 - [ ] **Beltijden** (nu 09:00–17:00 als gok in `BRAND.phoneHours`).

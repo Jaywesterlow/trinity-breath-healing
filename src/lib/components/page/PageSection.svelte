@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	/**
 	 * One section of a subpage: a heading, and under it its content. Stacked
 	 * on every width. A heading placed in a column beside its content reads as
@@ -28,9 +29,9 @@
 <section class="psec" class:psec--wide={wide} aria-labelledby={id}>
 	<div class="psec__head" use:reveal>
 		{#if eyebrow}
-			<p class="psec__eyebrow">{eyebrow}</p>
+			<p class="psec__eyebrow">{t(eyebrow)}</p>
 		{/if}
-		<h2 {id} class="psec__h2">{title}</h2>
+		<h2 {id} class="psec__h2">{t(title)}</h2>
 	</div>
 	<div class="psec__body">
 		{@render children()}

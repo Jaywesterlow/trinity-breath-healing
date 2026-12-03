@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	import { onMount } from 'svelte';
 
 	/**
@@ -120,7 +121,7 @@
 				>{parsed.suffix}</span
 			>{/if}
 	</p>
-	<p class="stat__label">{label}</p>
+	<p class="stat__label">{t(label)}</p>
 </div>
 
 <style>

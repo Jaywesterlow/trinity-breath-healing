@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * One card in the carousel — size/padding/layout/hover-reveal defined
 	 * once here, used identically for every card regardless of position.
@@ -69,9 +70,9 @@
 </script>
 
 <a
-	{href}
+	href={lhref(href)}
 	class="carousel-card"
-	aria-label={`${ctaLabel} over ${label}`}
+	aria-label={t('{button} over {label}', { button: t(ctaLabel), label: t(label) })}
 	draggable="false"
 	aria-hidden={duplicate ? 'true' : undefined}
 	tabindex={duplicate ? -1 : undefined}

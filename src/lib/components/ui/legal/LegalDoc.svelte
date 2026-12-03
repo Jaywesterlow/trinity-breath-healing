@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, tx } from '$lib/i18n/t';
 	/**
 	 * Shared shell for the three legal pages (privacyverklaring, algemene
 	 * voorwaarden, disclaimer).
@@ -15,7 +16,8 @@
 	import type { Snippet } from 'svelte';
 	import { Breadcrumbs } from '$lib/components/ui';
 	import { PageShell, PageHead } from '$lib/components/page';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
+	const BRAND = tx(BRAND_NL);
 
 	let {
 		title,
@@ -42,7 +44,7 @@
 <Breadcrumbs items={crumbs} />
 
 <PageShell>
-	<PageHead {lead}>{title}</PageHead>
+	<PageHead lead={t(lead)}>{t(title)}</PageHead>
 
 	<!-- The document beside a narrow column that stays put: when it was last
 	     changed, and who to ask. The text itself keeps a reading measure; the
@@ -50,11 +52,11 @@
 	<div class="legal">
 		<aside class="legal__aside">
 			<p class="legal__meta">
-				<span class="legal__meta-label">Laatst bijgewerkt</span>
+				<span class="legal__meta-label">{t('Laatst bijgewerkt')}</span>
 				<time datetime={lastUpdated}>{printed}</time>
 			</p>
 			<p class="legal__meta">
-				<span class="legal__meta-label">Vragen hierover</span>
+				<span class="legal__meta-label">{t('Vragen hierover')}</span>
 				<a class="link-underline" href="mailto:{BRAND.email}">{BRAND.email}</a>
 			</p>
 		</aside>

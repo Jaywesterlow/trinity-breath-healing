@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * The closing block of a subpage: the question, the line under it and the
 	 * button, on a green watercolour card like the home page's contact cards, and
@@ -33,17 +34,17 @@
 		     (10-11) made the one block taller than a third of a phone screen. -->
 		<div class="cta__text">
 			<div class="cta__head" use:reveal>
-				<p class="cta__eyebrow">{eyebrow}</p>
-				<h2 {id} class="cta__h2">{title}</h2>
+				<p class="cta__eyebrow">{t(eyebrow)}</p>
+				<h2 {id} class="cta__h2">{t(title)}</h2>
 			</div>
-			<p class="cta__lead" use:reveal>{lead}</p>
+			<p class="cta__lead" use:reveal>{t(lead)}</p>
 		</div>
 		<div class="cta__button" use:reveal>
-			<ButtonLink {label} {href} />
+			<ButtonLink label={t(label)} href={lhref(href)} />
 		</div>
 	</div>
 	{#if note}
-		<p class="cta__note" use:reveal>{note}</p>
+		<p class="cta__note" use:reveal>{t(note)}</p>
 	{/if}
 </section>
 

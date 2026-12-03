@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * /diensten — the index of the eight modalities, by name.
 	 *
@@ -14,10 +15,11 @@
 	 */
 	import { Breadcrumbs } from '$lib/components/ui';
 	import { PageShell, PageHead, CtaBand, ServiceCard } from '$lib/components/page';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { reveal } from '$lib/actions/reveal';
 	import { paintGreen } from '$lib/paint';
 	import type { PageData } from './$types';
+	const BRAND = tx(BRAND_NL);
 
 	let { data }: { data: PageData } = $props();
 </script>
@@ -26,10 +28,12 @@
 
 <PageShell>
 	<PageHead
-		eyebrow="Diensten"
-		lead="Iedere behandeling heeft een eigen werkwijze, met aandacht voor lichaam, geest en ziel. Samen kijken we welke behandeling het beste aansluit bij jouw wensen en behoeften."
+		eyebrow={t('Diensten')}
+		lead={t(
+			'Iedere behandeling heeft een eigen werkwijze, met aandacht voor lichaam, geest en ziel. Samen kijken we welke behandeling het beste aansluit bij jouw wensen en behoeften.'
+		)}
 	>
-		Alle behandelingen
+		{t('Alle behandelingen')}
 	</PageHead>
 
 	<!-- Each card keeps its own reveal: the grid is taller than a third of any screen. -->
@@ -37,7 +41,7 @@
 		{#each BRAND.services as service, i (service.slug)}
 			<li use:reveal>
 				<ServiceCard
-					href="/diensten/{service.slug}"
+					href={lhref(`/diensten/${service.slug}`)}
 					name={service.name}
 					teaser={service.teaser}
 					paint={paintGreen(i)}
@@ -48,10 +52,12 @@
 
 	<CtaBand
 		id="hulp"
-		title="Weet je niet welke behandeling bij jou past?"
-		lead="Dat is helemaal niet erg. Tijdens een vrijblijvend kennismakingsgesprek van ongeveer 30 minuten bespreken we samen wat er bij jou speelt en welke behandeling het beste bij jouw behoeften aansluit. Het gesprek vindt plaats via telefonisch contact of videobellen."
-		label="Plan een kennismaking"
-		href="/contact"
+		title={t('Weet je niet welke behandeling bij jou past?')}
+		lead={t(
+			'Dat is helemaal niet erg. Tijdens een vrijblijvend kennismakingsgesprek van ongeveer 30 minuten bespreken we samen wat er bij jou speelt en welke behandeling het beste bij jouw behoeften aansluit. Het gesprek vindt plaats via telefonisch contact of videobellen.'
+		)}
+		label={t('Plan een kennismaking')}
+		href={lhref('/contact')}
 		note={BRAND.disclaimer}
 	/>
 </PageShell>

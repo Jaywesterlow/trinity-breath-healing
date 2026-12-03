@@ -1,14 +1,17 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * /tarieven — her text, WhatsApp 2026-10-31, 20:24. Real tables, because a
 	 * price next to a treatment and a duration is what a crawler lifts from a page.
 	 */
 	import { Breadcrumbs } from '$lib/components/ui';
 	import { PageShell, PageHead, PageSection, CtaBand } from '$lib/components/page';
-	import { BRAND } from '$lib/constants/brand';
-	import { PRICE_GROUPS } from '$lib/content/tarieven';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
+	import { PRICE_GROUPS as PRICE_GROUPS_NL } from '$lib/content/tarieven';
 	import { reveal } from '$lib/actions/reveal';
 	import type { PageData } from './$types';
+	const BRAND = tx(BRAND_NL);
+	const PRICE_GROUPS = tx(PRICE_GROUPS_NL);
 
 	let { data }: { data: PageData } = $props();
 
@@ -19,10 +22,12 @@
 
 <PageShell>
 	<PageHead
-		eyebrow="Tarieven"
-		lead="Alle behandelingen, hun duur en hun tarief op een rij. De tarieven zijn inclusief btw."
+		eyebrow={t('Tarieven')}
+		lead={t(
+			'Alle behandelingen, hun duur en hun tarief op een rij. De tarieven zijn inclusief btw.'
+		)}
 	>
-		Tarieven en behandelingen
+		{t('Tarieven en behandelingen')}
 	</PageHead>
 
 	{#each PRICE_GROUPS as group (group.id)}
@@ -30,16 +35,16 @@
 			<table class="prices">
 				<thead>
 					<tr>
-						<th scope="col">Behandeling</th>
-						<th scope="col">Duur</th>
-						<th scope="col">Tarief</th>
+						<th scope="col">{t('Behandeling')}</th>
+						<th scope="col">{t('Duur')}</th>
+						<th scope="col">{t('Tarief')}</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each group.rows as row (row.label ?? row.slug)}
 						<tr>
 							<th scope="row">
-								<a class="link-underline" href="/diensten/{row.slug}">
+								<a class="link-underline" href={lhref(`/diensten/${row.slug}`)}>
 									{row.label ?? nameOf(row.slug)}
 								</a>
 							</th>
@@ -55,51 +60,58 @@
 			{#if group.id === 'clearing'}
 				<div class="tarieven__stack" use:reveal>
 					<p class="tarieven__body">
-						Het complete traject bestaat uit een Clearing, gevolgd door twee activaties.
+						{t('Het complete traject bestaat uit een Clearing, gevolgd door twee activaties.')}
 					</p>
 					<p class="tarieven__body">
-						De Clearing vormt altijd de eerste stap. De sessies kunnen afzonderlijk worden geboekt
-						of als compleet traject worden afgenomen.
+						{t(
+							'De Clearing vormt altijd de eerste stap. De sessies kunnen afzonderlijk worden geboekt of als compleet traject worden afgenomen.'
+						)}
 					</p>
 					<p class="tarieven__body">
-						Het volledige traject kan op één dag plaatsvinden of worden verdeeld over meerdere
-						afspraken.
+						{t(
+							'Het volledige traject kan op één dag plaatsvinden of worden verdeeld over meerdere afspraken.'
+						)}
 					</p>
 					<p class="tarieven__body">
-						Bij het boeken van het complete traject ontvang je €30 voordeel ten opzichte van drie
-						losse sessies.
+						{t(
+							'Bij het boeken van het complete traject ontvang je €30 voordeel ten opzichte van drie losse sessies.'
+						)}
 					</p>
 				</div>
 			{/if}
 		</PageSection>
 	{/each}
 
-	<PageSection id="aan-huis" title="Behandelingen aan huis">
+	<PageSection id="aan-huis" title={t('Behandelingen aan huis')}>
 		<div class="tarieven__stack" use:reveal>
 			<p class="tarieven__body">
-				Naast behandelingen in de praktijkruimte zijn ook sessies aan huis mogelijk.
+				{t('Naast behandelingen in de praktijkruimte zijn ook sessies aan huis mogelijk.')}
 			</p>
 			<p class="tarieven__body">
-				Hiervoor worden reiskosten van €0,35 per gereden kilometer berekend, inclusief de heen- en
-				terugreis.
+				{t(
+					'Hiervoor worden reiskosten van €0,35 per gereden kilometer berekend, inclusief de heen- en terugreis.'
+				)}
 			</p>
-			<p class="tarieven__body">De totale kosten worden vooraf afgestemd.</p>
+			<p class="tarieven__body">{t('De totale kosten worden vooraf afgestemd.')}</p>
 		</div>
 	</PageSection>
 
-	<PageSection id="btw" title="Btw">
+	<PageSection id="btw" title={t('Btw')}>
 		<p class="tarieven__body" use:reveal>
-			De genoemde tarieven zijn consumentenprijzen inclusief btw, uitgaande van het reguliere
-			btw-tarief van 21%.
+			{t(
+				'De genoemde tarieven zijn consumentenprijzen inclusief btw, uitgaande van het reguliere btw-tarief van 21%.'
+			)}
 		</p>
 	</PageSection>
 
 	<CtaBand
 		id="kennismaken"
-		title="Vrijblijvende kennismaking"
-		lead="Een kennismakingsgesprek van 30 minuten is kosteloos en vrijblijvend. Tijdens dit gesprek bespreken we jouw wensen en kijken we samen welke behandeling bij jou past."
-		label="Plan een kennismaking"
-		href="/contact"
+		title={t('Vrijblijvende kennismaking')}
+		lead={t(
+			'Een kennismakingsgesprek van 30 minuten is kosteloos en vrijblijvend. Tijdens dit gesprek bespreken we jouw wensen en kijken we samen welke behandeling bij jou past.'
+		)}
+		label={t('Plan een kennismaking')}
+		href={lhref('/contact')}
 		note={BRAND.disclaimer}
 	/>
 </PageShell>

@@ -1,14 +1,17 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	import NavLogo from './NavLogo.svelte';
 	import SocialIcon from '$lib/components/ui/SocialIcon.svelte';
 	import FooterNavColumn from '$lib/components/ui/FooterNavColumn.svelte';
 	import TextLink from '$lib/components/ui/interactions/TextLink.svelte';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import type { Attachment } from 'svelte/attachments';
 	/* Instagram, WhatsApp, e-mail — the same row the hero renders, built once
 	   in constants/socials.ts. Both used to assemble it separately, which is
 	   how they both came to link two accounts that never existed. */
-	import { SOCIAL_LINKS } from '$lib/constants/socials';
+	import { SOCIAL_LINKS as SOCIAL_LINKS_NL } from '$lib/constants/socials';
+	const SOCIAL_LINKS = tx(SOCIAL_LINKS_NL);
+	const BRAND = tx(BRAND_NL);
 
 	const SOCIAL_COLOR = 'var(--color-bg-sand)';
 
@@ -130,7 +133,7 @@
 									inverted={true}
 									showArrow={false}
 									size="sm"
-									tooltip="Verstuur mij een mail"
+									tooltip={t('Verstuur mij een mail')}
 								/>
 							</li>
 							{#if hasPhone}
@@ -141,7 +144,7 @@
 										inverted={true}
 										showArrow={false}
 										size="sm"
-										tooltip="Bereikbaar tussen {BRAND.phoneHours}"
+										tooltip={t('Bereikbaar tussen {hours}', { hours: t(BRAND.phoneHours) })}
 									/>
 								</li>
 							{/if}
@@ -151,7 +154,7 @@
 			</ul>
 
 			<!-- Social icons — row on mobile, vertical column on desktop (order: 3) -->
-			<nav class="footer__social" aria-label="Sociale media links">
+			<nav class="footer__social" aria-label={t('Sociale media links')}>
 				<ul class="footer__social-list">
 					{#each SOCIAL_LINKS as social (social.icon)}
 						<li>
@@ -169,7 +172,7 @@
 			</nav>
 
 			<!-- Nav columns — order: 2 on desktop, after social on mobile -->
-			<nav class="footer__nav" aria-label="Footer navigatie">
+			<nav class="footer__nav" aria-label={t('Footer navigatie')}>
 				{#each NAV_COLUMNS as col (col.heading)}
 					<FooterNavColumn heading={col.heading} links={[...col.links]} />
 				{/each}
@@ -179,12 +182,14 @@
 		<hr class="footer__divider" />
 
 		<div class="footer__bottom">
-			<nav class="footer__legal" aria-label="Juridische links">
-				<a class="link-underline" href="/privacyverklaring">Privacyverklaring</a>
-				<a class="link-underline" href="/algemene-voorwaarden">Algemene voorwaarden</a>
+			<nav class="footer__legal" aria-label={t('Juridische links')}>
+				<a class="link-underline" href={lhref('/privacyverklaring')}>{t('Privacyverklaring')}</a>
+				<a class="link-underline" href={lhref('/algemene-voorwaarden')}
+					>{t('Algemene voorwaarden')}</a
+				>
 			</nav>
 			<p class="footer__copyright">
-				©Copyright 2026 Trinity Breath &amp; Healing, alle rechten voorbehouden
+				{t('©Copyright 2026 Trinity Breath & Healing, alle rechten voorbehouden')}
 			</p>
 		</div>
 	</div>

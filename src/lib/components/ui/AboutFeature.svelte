@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	import DrawOn from '$lib/components/ui/DrawOn.svelte';
 
 	interface Props {
@@ -28,8 +29,8 @@
 		{/if}
 	</div>
 	<div class="feature__text">
-		<h3 class="feature__title">{title}</h3>
-		<p class="feature__body">{body}</p>
+		<h3 class="feature__title">{t(title)}</h3>
+		<p class="feature__body">{t(body)}</p>
 	</div>
 </div>
 

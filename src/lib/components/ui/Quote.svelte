@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	/**
 	 * A quote in her own words. Two fonts on this site, so it stands out by size
 	 * and space instead of a third typeface: the display serif at heading scale,
@@ -11,7 +12,7 @@
 
 <figure class="quote" use:reveal>
 	<span class="quote__mark" aria-hidden="true">“</span>
-	<blockquote class="quote__text">{text}</blockquote>
+	<blockquote class="quote__text">{t(text)}</blockquote>
 	<figcaption class="quote__author">{author}</figcaption>
 </figure>
 

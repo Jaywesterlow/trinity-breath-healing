@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * FAQ section — LND-07.
 	 *
@@ -24,9 +25,10 @@
 	 * is built on <details> in the first place. Without JS the panel still opens with
 	 * its animation and closes instantly, exactly as a native <details> would.
 	 */
-	import { faqItems } from '$lib/content/faq/index';
+	import { faqItems as faqItems_NL } from '$lib/content/faq/index';
 	import { reveal } from '$lib/actions/reveal';
 	import { TextLink } from '$lib/components/ui/interactions';
+	const faqItems = tx(faqItems_NL);
 
 	/**
 	 * showHeading — defaults true so the landing page (which has no <h1> of its own above
@@ -121,8 +123,8 @@
 			     each: the list is 650px and more at either width, far over the one-third
 			     line, and a row is the smallest thing that reads as a unit. -->
 			<header class="faq__header" use:reveal>
-				<p class="faq__eyebrow">FAQ</p>
-				<h2 class="faq__heading">Veelgestelde vragen</h2>
+				<p class="faq__eyebrow">{t('FAQ')}</p>
+				<h2 class="faq__heading">{t('Veelgestelde vragen')}</h2>
 			</header>
 		{/if}
 
@@ -176,8 +178,8 @@
 			     list on a phone, where it is the natural next line; under the heading in
 			     the left column on desktop (grid placement below). -->
 			<p class="faq__more" use:reveal>
-				Staat je vraag er niet bij?
-				<TextLink href="/contact" label="Neem gerust contact op" size="sm" />
+				{t('Staat je vraag er niet bij?')}
+				<TextLink href={lhref('/contact')} label={t('Neem gerust contact op')} size="sm" />
 			</p>
 		{/if}
 	</div>

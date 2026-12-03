@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { ButtonLink } from '$lib/components/ui/interactions';
+	import { t, lhref } from '$lib/i18n/t';
 </script>
 
 <div class="nav__cta">
-	<ButtonLink label="Maak een afspraak" href="/contact" />
+	<ButtonLink label={t('Maak een afspraak')} href={lhref('/contact')} />
 </div>
 
 <style>

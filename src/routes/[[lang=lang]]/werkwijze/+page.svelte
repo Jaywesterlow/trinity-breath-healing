@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref, tx } from '$lib/i18n/t';
 	/**
 	 * /werkwijze — what actually happens, in order, from first contact to after.
 	 *
@@ -14,13 +15,14 @@
 	 */
 	import { Breadcrumbs } from '$lib/components/ui';
 	import { PageShell, PageHead, PageSection, CtaBand } from '$lib/components/page';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { reveal } from '$lib/actions/reveal';
 	import type { PageData } from './$types';
+	const BRAND = tx(BRAND_NL);
 
 	let { data }: { data: PageData } = $props();
 
-	const STEPS = [
+	const STEPS_NL = [
 		{
 			n: '01',
 			title: 'Kennismaking',
@@ -52,7 +54,7 @@
 		}
 	];
 
-	const FACTS = [
+	const FACTS_NL = [
 		{
 			label: 'Duur',
 			value:
@@ -61,7 +63,7 @@
 		/* Her text of 2-11; the address may be published (her answer of 8-11). */
 		{
 			label: 'Waar',
-			value: `Op zaterdag ontvang ik je in de praktijk in Amsterdam-Zuidoost: ${BRAND.address.street}, ${BRAND.address.floor}, ${BRAND.address.postalCode} ${BRAND.address.city}.`
+			value: `Op zaterdag ontvang ik je in de praktijk in Amsterdam-Zuidoost: ${BRAND_NL.address.street}, ${BRAND_NL.address.floor}, ${BRAND_NL.address.postalCode} ${BRAND_NL.address.city}.`
 		},
 		{
 			label: 'Bij jou thuis',
@@ -75,19 +77,23 @@
 		},
 		{
 			label: 'Regio',
-			value: `${BRAND.areaServed.join(', ')}. Andere locaties zijn mogelijk in overleg.`
+			value: `${BRAND_NL.areaServed.join(', ')}. Andere locaties zijn mogelijk in overleg.`
 		}
 	];
+	const STEPS = tx(STEPS_NL);
+	const FACTS = tx(FACTS_NL);
 </script>
 
 <Breadcrumbs items={data.crumbs} />
 
 <PageShell>
 	<PageHead
-		eyebrow="Werkwijze"
-		lead="Vanaf het eerste contact tot de begeleiding na afloop neem ik je stap voor stap mee. Zo weet je wat je kunt verwachten en is er alle ruimte om je op je gemak te voelen."
+		eyebrow={t('Werkwijze')}
+		lead={t(
+			'Vanaf het eerste contact tot de begeleiding na afloop neem ik je stap voor stap mee. Zo weet je wat je kunt verwachten en is er alle ruimte om je op je gemak te voelen.'
+		)}
 	>
-		Zo verloopt een sessie
+		{t('Zo verloopt een sessie')}
 	</PageHead>
 
 	<!-- Five steps in one row on a wide screen, so the whole route from first
@@ -109,7 +115,7 @@
 		{/each}
 	</ol>
 
-	<PageSection id="praktisch" eyebrow="Goed om te weten" title="Praktisch">
+	<PageSection id="praktisch" eyebrow={t('Goed om te weten')} title={t('Praktisch')}>
 		<dl class="facts">
 			{#each FACTS as fact (fact.label)}
 				<div class="facts__row" use:reveal>
@@ -122,10 +128,12 @@
 
 	<CtaBand
 		id="beginnen"
-		title="Een eerste stap naar verbinding"
-		lead="Wil je eerst kennismaken of heb je vragen over een behandeling? Neem gerust contact met mij op. Samen kijken we wat bij jouw wensen en behoeften past."
-		label="Plan een kennismaking"
-		href="/contact"
+		title={t('Een eerste stap naar verbinding')}
+		lead={t(
+			'Wil je eerst kennismaken of heb je vragen over een behandeling? Neem gerust contact met mij op. Samen kijken we wat bij jouw wensen en behoeften past.'
+		)}
+		label={t('Plan een kennismaking')}
+		href={lhref('/contact')}
 		note={BRAND.disclaimer}
 	/>
 </PageShell>

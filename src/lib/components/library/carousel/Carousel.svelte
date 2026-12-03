@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	/**
 	 * Carousel — a curved fan of cards that click, drag, or auto-drift
 	 * through a list, with a MorphModal detail view opening out of
@@ -165,7 +166,7 @@
 			class:carousel__fan--grabbable={carousel.cursorInBand}
 			class:carousel__fan--dragging={carousel.dragging}
 			role="group"
-			aria-roledescription="carousel"
+			aria-roledescription={t('carousel')}
 			aria-label={groupLabel}
 			bind:this={carousel.fanEl}
 			onpointerdown={carousel.onPointerDown}
@@ -186,7 +187,7 @@
 						image={item.image}
 						number={item.number}
 						ctaLabel={item.ctaLabel ?? 'Learn more'}
-						href={item.href}
+						href={lhref(item.href)}
 						description={item.teaser}
 						magnetic={carousel.isVisibleSlot(carousel.positions[i]!)}
 						duplicate={item.duplicate}

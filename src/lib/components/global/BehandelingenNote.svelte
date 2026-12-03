@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, tx } from '$lib/i18n/t';
 	/**
 	 * The closing block of the treatments section: the line under the carousel,
 	 * and the disclaimer under that.
@@ -21,8 +22,9 @@
 	 * shows, set the way ServicePage sets it: small, left-aligned, a brown rule
 	 * down its left edge. No button: the contact section is directly below.
 	 */
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
 	import { reveal } from '$lib/actions/reveal';
+	const BRAND = tx(BRAND_NL);
 </script>
 
 <!-- One reveal for the block: heading and disclaimer together are 165px at
@@ -30,9 +32,9 @@
      2026-09-15 audit allows a fading box. -->
 <div class="note" use:reveal>
 	<h2 class="note__heading">
-		Je hoeft niet te weten welke behandeling je nodig<br class="note__br" />
-		hebt. Dat zoeken we in het eerste gesprek<br class="note__br" />
-		samen&nbsp;uit.
+		{t('Je hoeft niet te weten welke behandeling je nodig')}<br class="note__br" />
+		{t('hebt. Dat zoeken we in het eerste gesprek')}<br class="note__br" />
+		{t('samen uit.')}
 	</h2>
 	<p class="note__disclaimer">{BRAND.disclaimer}</p>
 </div>

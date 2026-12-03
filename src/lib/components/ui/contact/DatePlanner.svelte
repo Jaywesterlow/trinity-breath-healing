@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, tx, locale } from '$lib/i18n/t';
 	/**
 	 * Online-meeting planner — datum, tijd, gegevens, klaar.
 	 *
@@ -20,7 +21,8 @@
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { fade, fly, slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
+	const BRAND = tx(BRAND_NL);
 	import {
 		bookingSchema,
 		emptyBooking,
@@ -43,7 +45,7 @@
 	let { schedule = DEFAULT_SCHEDULE }: { schedule?: Schedule } = $props();
 
 	/** Capitalised, as Figma writes them ("Juni 2026", "8 Juni - 2026"). */
-	const MONTHS = [
+	const MONTHS_NL = [
 		'Januari',
 		'Februari',
 		'Maart',
@@ -57,8 +59,9 @@
 		'November',
 		'December'
 	];
+	const MONTHS = tx(MONTHS_NL);
 	/** Monday-first, matching the M D W D V Z Z header in the design. */
-	const WEEKDAYS = [
+	const WEEKDAYS_NL = [
 		{ short: 'M', long: 'maandag' },
 		{ short: 'D', long: 'dinsdag' },
 		{ short: 'W', long: 'woensdag' },
@@ -67,6 +70,10 @@
 		{ short: 'Z', long: 'zaterdag' },
 		{ short: 'Z', long: 'zondag' }
 	];
+	/* English heads the columns M T W T F S S: the first letter of the translated day. */
+	const WEEKDAYS = tx(WEEKDAYS_NL).map((d) =>
+		locale() === 'en' ? { ...d, short: d.long.charAt(0).toUpperCase() } : d
+	);
 
 	/**
 	 * Server render and first hydration both use the build date so the markup
@@ -103,12 +110,13 @@
 	 */
 	type Step = 'datum' | 'tijd' | 'gegevens' | 'klaar';
 
-	const STEP_LABEL: Record<Step, string> = {
+	const STEP_LABEL_NL: Record<Step, string> = {
 		datum: 'Kies datum',
 		tijd: 'Kies tijd',
 		gegevens: 'Gegevens',
 		klaar: 'Bevestiging'
 	};
+	const STEP_LABEL = tx(STEP_LABEL_NL);
 	const PREVIOUS: Partial<Record<Step, Step>> = { tijd: 'datum', gegevens: 'tijd' };
 
 	let step = $state<Step>('datum');
@@ -355,7 +363,7 @@
 	function namedDay(iso: string): string {
 		const [year, month, day] = iso.split('-').map(Number) as [number, number, number];
 		const spoken = WEEKDAYS[isoWeekday(new Date(year, month - 1, day)) - 1]!.long;
-		return `${spoken.charAt(0).toUpperCase() + spoken.slice(1)} ${day} ${MONTHS[month - 1]!.toLowerCase()}`;
+		return `${spoken.charAt(0).toUpperCase() + spoken.slice(1)} ${day} ${monthInText(month)}`;
 	}
 
 	/** "Maandag 7 september, 19:00" — the heading on step 3 and on the confirmation. */
@@ -373,15 +381,23 @@
 	});
 
 	/** Spoken form — "8 Juni - 2026" reads badly to a screen reader. */
+	/** Month names are capitalised in English and lower case in Dutch running text. */
+	function monthInText(month: number): string {
+		const name = MONTHS[month - 1]!;
+		return locale() === 'en' ? name : name.toLowerCase();
+	}
+
 	function spokenDate(iso: string): string {
 		const [year, month, day] = iso.split('-').map(Number) as [number, number, number];
 		const date = new Date(year, month - 1, day);
-		return `${WEEKDAYS[isoWeekday(date) - 1]!.long} ${day} ${MONTHS[month - 1]!.toLowerCase()} ${year}`;
+		return `${WEEKDAYS[isoWeekday(date) - 1]!.long} ${day} ${monthInText(month)} ${year}`;
 	}
 
 	function labelFor(day: number): string {
 		const iso = isoFor(day);
-		return bookableDays[day] ? spokenDate(iso) : `${spokenDate(iso)} — niet beschikbaar`;
+		return bookableDays[day]
+			? spokenDate(iso)
+			: t('{date} — niet beschikbaar', { date: spokenDate(iso) });
 	}
 
 	function shiftMonth(delta: number) {
@@ -561,7 +577,7 @@
 					<span class="planner__dash" class:planner__dash--done={n <= STEP_INDEX[step]}></span>
 				{/each}
 			</span>
-			<span class="planner__steps-label">Stap {STEP_INDEX[step]} van 3</span>
+			<span class="planner__steps-label">{t('Stap')} {STEP_INDEX[step]} {t('van 3')}</span>
 		</div>
 	{/if}
 
@@ -582,7 +598,7 @@
 								type="button"
 								onclick={() => shiftMonth(-1)}
 								disabled={atFirstMonth}
-								aria-label="Vorige maand"
+								aria-label={t('Vorige maand')}
 							>
 								<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 									<path
@@ -598,7 +614,7 @@
 								class="planner__nav"
 								type="button"
 								onclick={() => shiftMonth(1)}
-								aria-label="Volgende maand"
+								aria-label={t('Volgende maand')}
 							>
 								<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 									<path
@@ -653,85 +669,86 @@
 				{:else if step === 'klaar'}
 					<div class="planner__done" role="status">
 						<p class="planner__date">{chosenLabel}</p>
-						<p class="planner__done-text">{confirmation}</p>
+						<p class="planner__done-text">{t(confirmation)}</p>
 					</div>
 				{:else}
 					<p class="planner__date">{chosenLabel}</p>
 					<div class="planner__fields">
 						<div class="planner__field-row">
 							<div class="planner__field">
-								<label class="planner__label" for="booking-voornaam">Voornaam</label>
+								<label class="planner__label" for="booking-voornaam">{t('Voornaam')}</label>
 								<input
 									class="planner__input"
 									id="booking-voornaam"
 									type="text"
 									autocomplete="given-name"
-									placeholder="John"
+									placeholder={t('John')}
 									bind:value={details.voornaam}
 									aria-invalid={errors.voornaam ? 'true' : undefined}
 									aria-describedby={errors.voornaam ? 'booking-voornaam-error' : undefined}
 								/>
 								{#if errors.voornaam}
-									<p class="planner__error" id="booking-voornaam-error">{errors.voornaam}</p>
+									<p class="planner__error" id="booking-voornaam-error">{t(errors.voornaam)}</p>
 								{/if}
 							</div>
 
 							<div class="planner__field">
-								<label class="planner__label" for="booking-achternaam">Achternaam</label>
+								<label class="planner__label" for="booking-achternaam">{t('Achternaam')}</label>
 								<input
 									class="planner__input"
 									id="booking-achternaam"
 									type="text"
 									autocomplete="family-name"
-									placeholder="Williams"
+									placeholder={t('Williams')}
 									bind:value={details.achternaam}
 									aria-invalid={errors.achternaam ? 'true' : undefined}
 									aria-describedby={errors.achternaam ? 'booking-achternaam-error' : undefined}
 								/>
 								{#if errors.achternaam}
-									<p class="planner__error" id="booking-achternaam-error">{errors.achternaam}</p>
+									<p class="planner__error" id="booking-achternaam-error">{t(errors.achternaam)}</p>
 								{/if}
 							</div>
 						</div>
 
 						<div class="planner__field">
-							<label class="planner__label" for="booking-email">Email</label>
+							<label class="planner__label" for="booking-email">{t('Email')}</label>
 							<input
 								class="planner__input"
 								id="booking-email"
 								type="email"
 								inputmode="email"
 								autocomplete="email"
-								placeholder="voorbeeld@email.com"
+								placeholder={t('voorbeeld@email.com')}
 								bind:value={details.email}
 								aria-invalid={errors.email ? 'true' : undefined}
 								aria-describedby={errors.email ? 'booking-email-error' : undefined}
 							/>
 							{#if errors.email}
-								<p class="planner__error" id="booking-email-error">{errors.email}</p>
+								<p class="planner__error" id="booking-email-error">{t(errors.email)}</p>
 							{/if}
 						</div>
 
 						<div class="planner__field planner__field--grow">
 							<label class="planner__label" for="booking-klachten">
-								Waar loop je tegenaan? <span class="planner__optional">(optioneel)</span>
+								{t('Waar loop je tegenaan?')}
+								<span class="planner__optional">{t('(optioneel)')}</span>
 							</label>
 							<textarea
 								class="planner__input planner__input--area"
 								id="booking-klachten"
-								placeholder="Kort in je eigen woorden"
+								placeholder={t('Kort in je eigen woorden')}
 								bind:value={details.klachten}
 								aria-invalid={errors.klachten ? 'true' : undefined}
 								aria-describedby={errors.klachten ? 'booking-klachten-error' : undefined}
 							></textarea>
 							{#if errors.klachten}
-								<p class="planner__error" id="booking-klachten-error">{errors.klachten}</p>
+								<p class="planner__error" id="booking-klachten-error">{t(errors.klachten)}</p>
 							{/if}
 						</div>
 
 						<!-- Honeypot: off-screen, never announced, never tabbed into. -->
 						<div class="planner__honeypot" aria-hidden="true">
-							<label for="booking-website">Laat dit veld leeg</label>
+							<label for="booking-website">{t('Laat dit veld leeg')}</label>
 							<input
 								id="booking-website"
 								type="text"
@@ -743,7 +760,7 @@
 					</div>
 
 					{#if sendError}
-						<p class="planner__error planner__error--form" role="alert">{sendError}</p>
+						<p class="planner__error planner__error--form" role="alert">{t(sendError)}</p>
 					{/if}
 				{/if}
 			</div>
@@ -766,21 +783,25 @@
 				onclickcapture={sheetClickCapture}
 			>
 				<span class="planner__grabber" aria-hidden="true"></span>
-				<span class="planner__sheet-hint" aria-hidden="true">Sleep omlaag om terug te gaan</span>
+				<span class="planner__sheet-hint" aria-hidden="true"
+					>{t('Sleep omlaag om terug te gaan')}</span
+				>
 				<p class="planner__sheet-date">{sheetLabel}</p>
 				{#if availabilityFailed}
 					<p class="planner__empty" role="alert">
-						We kunnen de beschikbaarheid nu niet laden. Probeer het opnieuw, of mail naar
+						{t('We kunnen de beschikbaarheid nu niet laden. Probeer het opnieuw, of mail naar')}
 						<a href="mailto:{BRAND.email}">{BRAND.email}</a>.
 					</p>
 					<button class="planner__retry" type="button" onclick={() => loadAvailability()}>
-						Opnieuw proberen
+						{t('Opnieuw proberen')}
 					</button>
 				{:else if slots.length > 0 && freeSlotCount > 0}
 					<div
 						class="planner__times"
 						role="group"
-						aria-label="Tijden op {selectedDate ? spokenDate(selectedDate) : ''}"
+						aria-label={t('Tijden op {date}', {
+							date: selectedDate ? spokenDate(selectedDate) : ''
+						})}
 					>
 						{#each slots as slot (slot.start)}
 							<button
@@ -798,7 +819,9 @@
 						{/each}
 					</div>
 				{:else}
-					<p class="planner__empty">Op deze dag zijn geen tijden meer vrij. Kies een andere dag.</p>
+					<p class="planner__empty">
+						{t('Op deze dag zijn geen tijden meer vrij. Kies een andere dag.')}
+					</p>
 				{/if}
 			</div>
 		{/if}
@@ -815,9 +838,9 @@
 					class="planner__proceed btn-pill btn-host text-roll roll-host"
 					type="button"
 					onclick={restart}
-					data-label="Nog een moment plannen"
+					data-label={t('Nog een moment plannen')}
 				>
-					<span class="text-roll__face">Nog een moment plannen</span>
+					<span class="text-roll__face">{t('Nog een moment plannen')}</span>
 				</button>
 			{:else}
 				<!-- Text, not an icon button. Forward is never a button in this flow —
@@ -827,7 +850,9 @@
 					class="planner__back"
 					type="button"
 					onclick={goBack}
-					aria-label="Terug naar {STEP_LABEL[PREVIOUS[step]!].toLowerCase()}"
+					aria-label={t('Terug naar {step}', {
+						step: t(STEP_LABEL[PREVIOUS[step]!]).toLowerCase()
+					})}
 				>
 					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 						<path
@@ -838,7 +863,7 @@
 							stroke-linejoin="round"
 						/>
 					</svg>
-					Vorige
+					{t('Vorige')}
 				</button>
 
 				{#if step === 'gegevens'}
@@ -848,9 +873,9 @@
 						type="button"
 						disabled={!detailsReady || sending}
 						onclick={book}
-						data-label={sending ? 'Versturen…' : 'Verzenden'}
+						data-label={t(sending ? 'Versturen…' : 'Verzenden')}
 					>
-						<span class="text-roll__face">{sending ? 'Versturen…' : 'Verzenden'}</span>
+						<span class="text-roll__face">{t(sending ? 'Versturen…' : 'Verzenden')}</span>
 					</button>
 				{/if}
 			{/if}

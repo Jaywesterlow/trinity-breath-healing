@@ -25,7 +25,7 @@ const config = {
 			$content: 'src/content'
 		},
 		prerender: {
-			entries: ['*'], // prerender every discoverable route (Pitfall #8)
+			entries: ['*', '/en'], // every discoverable route (Pitfall #8); /en seeds the English crawl
 			handleHttpError: 'fail' // any 404 during prerender fails the build
 		},
 		/**

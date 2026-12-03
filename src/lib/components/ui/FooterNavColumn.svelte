@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	let {
 		heading,
 		links
@@ -15,7 +16,7 @@
 	<h2 class="col__heading">{heading}</h2>
 	<ul class="col__links">
 		{#each links as link (link.href)}
-			<li><a class="link-underline" href={link.href}>{link.label}</a></li>
+			<li><a class="link-underline" href={lhref(link.href)}>{t(link.label)}</a></li>
 		{/each}
 	</ul>
 </section>

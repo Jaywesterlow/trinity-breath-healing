@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, lhref } from '$lib/i18n/t';
 	let {
 		href,
 		label,
@@ -13,7 +14,7 @@
 </script>
 
 <a
-	{href}
+	href={lhref(href)}
 	class="card"
 	class:card--forest={variant === 'forest'}
 	class:card--border={variant === 'border'}
@@ -30,7 +31,7 @@
 			/>
 		</svg>
 	</span>
-	<span class="card__label">{label}</span>
+	<span class="card__label">{t(label)}</span>
 </a>
 
 <style>

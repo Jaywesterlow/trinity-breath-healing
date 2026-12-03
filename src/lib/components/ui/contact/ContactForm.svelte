@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t, tx } from '$lib/i18n/t';
 	/**
 	 * Landing-page contact form (Figma: Desktop _ Home 5).
 	 *
@@ -11,7 +12,8 @@
 	import PhonePrefix from './PhonePrefix.svelte';
 	import { contactSchema, emptyContact, toFieldErrors } from '$lib/forms/contact';
 	import type { ContactInput, FieldErrors } from '$lib/forms/contact';
-	import { BRAND } from '$lib/constants/brand';
+	import { BRAND as BRAND_NL } from '$lib/constants/brand';
+	const BRAND = tx(BRAND_NL);
 
 	let values = $state<ContactInput>({ ...emptyContact });
 	let errors = $state<FieldErrors>({});
@@ -83,44 +85,44 @@
 	>
 		<div class="form__row">
 			<div class="field">
-				<label class="field__label" for="contact-voornaam">Voornaam</label>
+				<label class="field__label" for="contact-voornaam">{t('Voornaam')}</label>
 				<input
 					class="field__input"
 					id="contact-voornaam"
 					name="voornaam"
 					type="text"
 					autocomplete="given-name"
-					placeholder="John"
+					placeholder={t('John')}
 					bind:value={values.voornaam}
 					aria-invalid={errors.voornaam ? 'true' : undefined}
 					aria-describedby={errors.voornaam ? 'contact-voornaam-error' : undefined}
 				/>
 				{#if errors.voornaam}
-					<p class="field__error" id="contact-voornaam-error">{errors.voornaam}</p>
+					<p class="field__error" id="contact-voornaam-error">{t(errors.voornaam)}</p>
 				{/if}
 			</div>
 
 			<div class="field">
-				<label class="field__label" for="contact-achternaam">Achternaam</label>
+				<label class="field__label" for="contact-achternaam">{t('Achternaam')}</label>
 				<input
 					class="field__input"
 					id="contact-achternaam"
 					name="achternaam"
 					type="text"
 					autocomplete="family-name"
-					placeholder="Williams"
+					placeholder={t('Williams')}
 					bind:value={values.achternaam}
 					aria-invalid={errors.achternaam ? 'true' : undefined}
 					aria-describedby={errors.achternaam ? 'contact-achternaam-error' : undefined}
 				/>
 				{#if errors.achternaam}
-					<p class="field__error" id="contact-achternaam-error">{errors.achternaam}</p>
+					<p class="field__error" id="contact-achternaam-error">{t(errors.achternaam)}</p>
 				{/if}
 			</div>
 		</div>
 
 		<div class="field">
-			<label class="field__label" for="contact-email">Email</label>
+			<label class="field__label" for="contact-email">{t('Email')}</label>
 			<input
 				class="field__input"
 				id="contact-email"
@@ -128,18 +130,18 @@
 				type="email"
 				inputmode="email"
 				autocomplete="email"
-				placeholder="voorbeeld@email.com"
+				placeholder={t('voorbeeld@email.com')}
 				bind:value={values.email}
 				aria-invalid={errors.email ? 'true' : undefined}
 				aria-describedby={errors.email ? 'contact-email-error' : undefined}
 			/>
 			{#if errors.email}
-				<p class="field__error" id="contact-email-error">{errors.email}</p>
+				<p class="field__error" id="contact-email-error">{t(errors.email)}</p>
 			{/if}
 		</div>
 
 		<div class="field">
-			<label class="field__label" for="contact-telefoon">Telefoon</label>
+			<label class="field__label" for="contact-telefoon">{t('Telefoon')}</label>
 			<div class="phone" class:phone--invalid={Boolean(errors.telefoon)}>
 				<PhonePrefix bind:value={values.landcode} />
 				<span class="phone__divider" aria-hidden="true"></span>
@@ -157,29 +159,29 @@
 				/>
 			</div>
 			{#if errors.telefoon}
-				<p class="field__error" id="contact-telefoon-error">{errors.telefoon}</p>
+				<p class="field__error" id="contact-telefoon-error">{t(errors.telefoon)}</p>
 			{/if}
 		</div>
 
 		<div class="field field--grow">
-			<label class="field__label" for="contact-bericht">Bericht</label>
+			<label class="field__label" for="contact-bericht">{t('Bericht')}</label>
 			<textarea
 				class="field__input field__input--area"
 				id="contact-bericht"
 				name="bericht"
 				rows="6"
-				placeholder="Schrijf jouw bericht"
+				placeholder={t('Schrijf jouw bericht')}
 				bind:value={values.bericht}
 				aria-invalid={errors.bericht ? 'true' : undefined}
 				aria-describedby={errors.bericht ? 'contact-bericht-error' : undefined}></textarea>
 			{#if errors.bericht}
-				<p class="field__error" id="contact-bericht-error">{errors.bericht}</p>
+				<p class="field__error" id="contact-bericht-error">{t(errors.bericht)}</p>
 			{/if}
 		</div>
 
 		<!-- Honeypot: off-screen, never announced, never tabbed into. -->
 		<div class="honeypot" aria-hidden="true">
-			<label for="contact-website">Laat dit veld leeg</label>
+			<label for="contact-website">{t('Laat dit veld leeg')}</label>
 			<input
 				id="contact-website"
 				name="website"
@@ -199,22 +201,22 @@
 				role="status"
 				aria-live="polite"
 			>
-				{statusMessage}
+				{t(statusMessage)}
 			</p>
 			<button
 				class="form__submit btn-pill btn-host text-roll"
 				class:roll-host={!sending}
 				type="submit"
 				disabled={sending}
-				data-label={sending ? 'Versturen…' : 'Verstuur email'}
+				data-label={t(sending ? 'Versturen…' : 'Verstuur email')}
 			>
-				<span class="text-roll__face">{sending ? 'Versturen…' : 'Verstuur email'}</span>
+				<span class="text-roll__face">{t(sending ? 'Versturen…' : 'Verstuur email')}</span>
 			</button>
 		</div>
 
 		<noscript>
 			<p class="form__noscript">
-				Versturen werkt ook zonder JavaScript. Liever direct mailen? Dat kan naar
+				{t('Versturen werkt ook zonder JavaScript. Liever direct mailen? Dat kan naar')}
 				<a href="mailto:{BRAND.email}">{BRAND.email}</a>.
 			</p>
 		</noscript>

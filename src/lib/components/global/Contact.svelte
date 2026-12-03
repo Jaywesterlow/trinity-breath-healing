@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { t, tx } from '$lib/i18n/t';
 	import ContactForm from '$lib/components/ui/contact/ContactForm.svelte';
 	import DatePlanner from '$lib/components/ui/contact/DatePlanner.svelte';
 	import SocialIcon from '$lib/components/ui/SocialIcon.svelte';
 	import { paintGreen } from '$lib/paint';
 	/* Instagram, WhatsApp, e-mail — the same list the footer renders, built once
 	   in constants/socials.ts. */
-	import { SOCIAL_LINKS } from '$lib/constants/socials';
+	import { SOCIAL_LINKS as SOCIAL_LINKS_NL } from '$lib/constants/socials';
 	/* The carousel's own magnet, not a copy of it: same action, same tuning, so
 	   the two cards pull toward the cursor exactly the way a treatment card does. */
 	import { magnetic } from '$lib/actions/magnetic';
@@ -17,6 +18,7 @@
 	   the plain green it had. */
 	import artMeeting from '$lib/images/redesign/contact-meeting.webp?w=480;960;1584&enhanced';
 	import artForm from '$lib/images/redesign/contact-form.webp?w=480;960;1584&enhanced';
+	const SOCIAL_LINKS = tx(SOCIAL_LINKS_NL);
 
 	/* null is the rest state: neither route chosen, both cards on offer. Picking
 	   one replaces the pair with that panel, and the switch link above it goes
@@ -69,12 +71,13 @@
 
 	let over = $state<'form' | 'meeting' | null>(null);
 
-	const CHECKS = [
+	const CHECKS_NL = [
 		'Een kennismaking van 30 minuten, online en vrijblijvend',
 		'Je kiest zelf het moment, bevestiging komt meteen per mail',
 		'Mailen en appen kan de hele dag, je hoeft niet te bellen',
 		'Sessies bij jou thuis of op afstand, in Amsterdam en omgeving'
 	];
+	const CHECKS = tx(CHECKS_NL);
 </script>
 
 <!-- aria-labelledby only when the heading it names is actually rendered; pointing at
@@ -92,13 +95,13 @@
 		     block fades nothing. -->
 		<header class="contact__header" use:reveal>
 			{#if showHeading}
-				<p class="contact__eyebrow">Contact</p>
-				<h2 id="contact-heading" class="contact__heading">Hoe wil je contact opnemen?</h2>
+				<p class="contact__eyebrow">{t('Contact')}</p>
+				<h2 id="contact-heading" class="contact__heading">{t('Hoe wil je contact opnemen?')}</h2>
 			{/if}
 			<!-- Desktop shows this in the right-hand column, under its own small
 			     title; on mobile it belongs under the heading. -->
 			<p class="contact__intro contact__intro--mobile">
-				Vul het formulier in of plan een kennismaking, wanneer het jou uitkomt.
+				{t('Vul het formulier in of plan een kennismaking, wanneer het jou uitkomt.')}
 			</p>
 		</header>
 
@@ -135,15 +138,15 @@
 						loading="lazy"
 						decoding="async"
 					/>
-					<span class="route__title">Plan een kennismaking</span>
+					<span class="route__title">{t('Plan een kennismaking')}</span>
 					<span class="route__body"
-						>Kies zelf een moment. Dertig minuten, online, vrijblijvend.</span
+						>{t('Kies zelf een moment. Dertig minuten, online, vrijblijvend.')}</span
 					>
 					<span
 						class="route__cta btn-pill btn-host text-roll roll-host"
-						data-label="Kies een datum"
+						data-label={t('Kies een datum')}
 					>
-						<span class="text-roll__face">Kies een datum</span>
+						<span class="text-roll__face">{t('Kies een datum')}</span>
 					</span>
 				</button>
 				<button
@@ -169,15 +172,15 @@
 						loading="lazy"
 						decoding="async"
 					/>
-					<span class="route__title">Stuur een bericht</span>
+					<span class="route__title">{t('Stuur een bericht')}</span>
 					<span class="route__body">
-						Liever eerst een vraag stellen? Mailen en appen kan de hele dag.
+						{t('Liever eerst een vraag stellen? Mailen en appen kan de hele dag.')}
 					</span>
 					<span
 						class="route__cta btn-pill btn-host text-roll roll-host"
-						data-label="Schrijf een bericht"
+						data-label={t('Schrijf een bericht')}
 					>
-						<span class="text-roll__face">Schrijf een bericht</span>
+						<span class="text-roll__face">{t('Schrijf een bericht')}</span>
 					</span>
 				</button>
 			</div>
@@ -205,7 +208,7 @@
 							stroke-linejoin="round"
 						/>
 					</svg>
-					{active === 'form' ? 'Liever een afspraak plannen' : 'Liever een bericht sturen'}
+					{t(active === 'form' ? 'Liever een afspraak plannen' : 'Liever een bericht sturen')}
 				</button>
 				<div class="contact__panel">
 					<div class="contact__pane" hidden={active === 'meeting'}>
@@ -224,14 +227,14 @@
 				     whole aside, which is 457px on desktop. The rule between the blocks is
 				     a hairline and never fades on its own. -->
 				<div class="contact__block contact__block--intro" use:reveal>
-					<p class="contact__block-title">Hoe het werkt</p>
+					<p class="contact__block-title">{t('Hoe het werkt')}</p>
 					<p class="contact__intro contact__intro--desktop">
-						Vul het formulier in of plan een kennismaking, wanneer het jou uitkomt.
+						{t('Vul het formulier in of plan een kennismaking, wanneer het jou uitkomt.')}
 					</p>
 				</div>
 
 				<div class="contact__block" use:reveal>
-					<p class="contact__block-title">Wat je kunt verwachten</p>
+					<p class="contact__block-title">{t('Wat je kunt verwachten')}</p>
 					<ul class="contact__checks">
 						{#each CHECKS as check (check)}
 							<li class="contact__check">
@@ -254,8 +257,8 @@
 				<div class="contact__rule"></div>
 
 				<div class="contact__block contact__block--socials" use:reveal>
-					<p class="contact__block-title">Of rechtstreeks</p>
-					<nav aria-label="Sociale media">
+					<p class="contact__block-title">{t('Of rechtstreeks')}</p>
+					<nav aria-label={t('Sociale media')}>
 						<!-- A row of bare icons. The channel names used to sit beside
 						     them; the cursor now carries that wording instead, which is
 						     what makes the row work at all. -->

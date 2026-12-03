@@ -8,8 +8,19 @@
 	import type { PageMeta } from '$lib/seo/types';
 	import { SITE_URL } from '$lib/seo/defaults';
 	import { BRAND } from '$lib/constants/brand';
+	import { page } from '$app/state';
+	import { LANG_TAG, OG_LOCALE, localePath, localeOfPath } from '$lib/i18n';
 
-	let { meta }: { meta: PageMeta } = $props();
+	import { t } from '$lib/i18n/t';
+
+	let { meta: rawMeta }: { meta: PageMeta } = $props();
+	/* Titles and descriptions are written in Dutch in each +page.ts; English
+	   pages translate them here, the one place every page's head passes through. */
+	const meta = $derived({
+		...rawMeta,
+		title: t(rawMeta.title),
+		description: t(rawMeta.description)
+	});
 
 	// All derived values — no $state, no $effect (Pitfall #2 compliance)
 
@@ -26,7 +37,13 @@
 	const titleFull = $derived(
 		meta.path === '/' || hasBrand ? meta.title : `${meta.title} | ${BRAND_SUFFIX}`
 	);
-	const canonical = $derived(SITE_URL + meta.path);
+	/* meta.path is the Dutch path; the English page is the same path under /en.
+	   Pages outside the [[lang]] tree (the 404) have no English twin. */
+	const locale = $derived(localeOfPath(page.url.pathname));
+	const bilingual = $derived(page.route.id?.startsWith('/[[lang=lang]]') ?? false);
+	const nlUrl = $derived(SITE_URL + meta.path);
+	const enUrl = $derived(SITE_URL + localePath(meta.path, 'en'));
+	const canonical = $derived(locale === 'en' ? enUrl : nlUrl);
 	const ogImage = $derived(meta.og?.image ?? `${SITE_URL}/og-default.jpg`);
 	const ogType = $derived(meta.og?.type ?? 'website');
 </script>
@@ -37,8 +54,11 @@
 
 	<!-- Canonical + hreflang (SEO-04, SEO-05) -->
 	<link rel="canonical" href={canonical} />
-	<link rel="alternate" hreflang="nl" href={canonical} />
-	<link rel="alternate" hreflang="x-default" href={canonical} />
+	{#if bilingual}
+		<link rel="alternate" hreflang={LANG_TAG.nl} href={nlUrl} />
+		<link rel="alternate" hreflang={LANG_TAG.en} href={enUrl} />
+	{/if}
+	<link rel="alternate" hreflang="x-default" href={nlUrl} />
 
 	<!-- Open Graph (SEO-06) — og:locale=nl_NL closes WARNING-3 -->
 	<meta property="og:title" content={titleFull} />
@@ -46,7 +66,10 @@
 	<meta property="og:url" content={canonical} />
 	<meta property="og:image" content={ogImage} />
 	<meta property="og:type" content={ogType} />
-	<meta property="og:locale" content="nl_NL" />
+	<meta property="og:locale" content={OG_LOCALE[locale]} />
+	{#if bilingual}
+		<meta property="og:locale:alternate" content={OG_LOCALE[locale === 'en' ? 'nl' : 'en']} />
+	{/if}
 
 	<!-- Twitter Card (SEO-06) -->
 	<meta name="twitter:card" content="summary_large_image" />

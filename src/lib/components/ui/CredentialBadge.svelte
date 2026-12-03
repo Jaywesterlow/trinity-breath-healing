@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/t';
 	/**
 	 * A certificate mark she is entitled to show — so far the Spinal Touch
 	 * "official facilitator" logo she sent on 2026-10-30. A trust signal on a
@@ -19,7 +20,7 @@
 			src={badge.img.src}
 			width="144"
 			height="144"
-			alt="Spinal Touch official facilitator"
+			alt={t('Spinal Touch official facilitator')}
 			loading="lazy"
 			decoding="async"
 		/>
